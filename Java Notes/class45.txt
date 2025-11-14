@@ -1,0 +1,479 @@
+ex:
+----
+class Test  
+{
+	//static block 
+	static
+	{
+		System.out.println("static-block");
+	}
+	
+	public static void main(String[] args) 
+	{
+		try
+		{
+			Class.forName("Test");
+		}
+		catch (ClassNotFoundException e)
+		{
+			e.printStackTrace();
+		}
+	}
+}
+
+
+
+
+finally block 
+==============
+It is never recommanded to maintain cleanup code in try block because if any exception raised in try block then it won't be executed.
+
+It is never recommanded to maintain cleanup code in catch block because if there is no exception then catch block won't be executed.
+
+We need a place where we can maintain cleanup code and it should execute irrespective of exception raised or not. Such block is called finally block.
+
+syntax:
+-------
+	try
+	{
+		- // Risky Code 
+	}
+	catch(Exception e)
+	{
+		- // Error Handling Code 
+	}
+	finally
+	{
+		- // cleanup code 
+	}
+ex:
+----
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		try
+		{
+			System.out.println("try-block");
+		}
+		catch (Exception e)
+		{
+			e.printStackTrace();
+		}
+		finally
+		{
+			System.out.println("finally-block");
+		}
+	}
+}
+o/p:
+	try-block
+	finally-block 
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		try
+		{
+			System.out.println(10/0);
+		}
+		catch (ArithmeticException ae)
+		{
+			ae.printStackTrace();
+		}
+		finally
+		{
+			System.out.println("finally-block");
+		}
+	}
+}
+o/p:
+
+	java.lang.ArithmeticException: / by zero
+        at Test.main(Test.java:7)
+	finally-block
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		try
+		{
+			System.out.println("try-block");
+			System.out.println(10/0);
+			System.out.println("stmt2");
+		}
+		catch (ArithmeticException ae)
+		{
+			ae.printStackTrace();
+		}
+		finally
+		{
+			System.out.println("finally-block");
+		}
+	}
+}
+o/p:
+	try-block
+	java.lang.ArithmeticException: / by zero
+        at Test.main(Test.java:8)
+	finally-block
+
+ex:
+--
+import java.util.Scanner;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Scanner sc = null;
+		try
+		{
+			sc = new Scanner(System.in);
+			System.out.println("Enter the name :");
+			String name = sc.nextLine();
+			System.out.println("Welcome :"+name);
+		}
+		catch (Exception e)
+		{
+			e.printStackTrace();
+		}
+		finally
+		{
+			sc.close();
+		}
+	}
+}
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		try
+		{
+			System.out.println("try-block");
+		}
+		finally
+		{
+			System.out.println("finally-block");
+		}
+	}
+}
+o/p:
+	try-block 
+	finally-block 
+
+
+Q) What is the difference between final, finally and finalize ?
+
+final 
+------
+final is a modifier which is applicable for variables, methods and classes.
+If we declare any variable as final then reinitialization of that variable is not possible.
+If we declare any method as final then overriding of that method is not possible.
+If we declare any class as final then creating child class is not possible.
+
+finally
+--------
+It is a block which contains cleanup code and it executes irrespective of exception raised or not and handle or not.
+
+finalize 
+---------
+It is a method called by garbage collector just before destroying an object for cleanup activity.
+
+
+
+Garbage Collector 
+=================
+Garbage collector is also known as Daemon thread.
+
+Thread which is running in a background to provide services is called daemon thread.
+
+It is a programming feature which deals with memory allocation and deallocation in java.
+
+There are two ways to create garbage collector.
+
+1) System.gc() 
+
+2) Runtime.getRuntime().gc() 
+
+1) System.gc() 
+---------------
+class Test  
+{
+	int i=10;
+	
+	public static void main(String[] args) 
+	{
+		Test t = new Test();	
+		System.out.println(t.i); // 10 
+		
+		t = null;
+		
+		System.gc();
+	}
+	public void finalize()
+	{
+		System.out.println("finalize-method");
+	}
+}
+
+2) Runtime.getRuntime().gc() 
+-----------------------------
+class Test  
+{
+	int i=10;
+	
+	public static void main(String[] args) 
+	{
+		Test t = new Test();	
+		System.out.println(t.i); // 10 
+		
+		t = null;
+		
+		Runtime.getRuntime().gc();
+	}
+	public void finalize()
+	{
+		System.out.println("finalize-method");
+	}
+}
+
+
+
+try-with-resources
+==================
+A try-with-resource introduced in Java 7.
+
+A try-with-resource is a try block which contains one or more resources.
+
+A try-with-resource ensures that all resources must be closed at the end of the statement.
+
+syntax:
+-------
+	try(resource1,resource2,...,resourceN)
+	{
+		- //code to be execute 
+	}
+	catch(Exception e)
+	{
+		- //code to be execute 
+	}
+
+ex:
+---
+import java.util.Scanner;
+class Test  
+{	
+	public static void main(String[] args) 
+	{
+		try(Scanner sc = new Scanner(System.in);)
+		{	
+			System.out.println("Enter the name :");
+			String name = sc.nextLine();
+			System.out.println("Welcome :"+name);
+		}
+		catch (Exception e)
+		{
+			e.printStackTrace();
+		}	
+	}
+}
+
+throw stmt
+==========
+Sometimes we will create exception objects explicitly and handover to JVM manually by using throw statement.
+ex:
+	throw new ArithmeticException("Don't divide by zero");
+
+Diagram: class45.1
+
+
+throws stmt
+===========
+If any checked exception raised in our program we must and should handle that exception by using try and catch block or by using throws statement.
+
+ex:
+---
+class Test  
+{	
+	public static void main(String[] args) 
+	{
+		try
+		{
+			Thread.sleep(5000);
+			System.out.println("Welcome to Java World");
+		}
+		catch (InterruptedException ie)
+		{
+			ie.printStackTrace();
+		}
+		
+	}
+}
+
+ex:
+---
+class Test  
+{	
+	public static void main(String[] args)throws InterruptedException
+	{
+			Thread.sleep(7000);
+			System.out.println("Welcome to Java World");
+	}
+}
+
+2) Userdefined exceptions 
+==========================
+Exceptions which are created by the user based on the application requirement are called userdefined exceptions or custom exceptions.
+
+ex:
+	NoInterestInJavaException 
+	NoPracticeNoJobException
+	TooYoungException 
+	TooOldException 
+
+ex:
+---
+import java.util.Scanner;
+class TooYoungException extends RuntimeException 
+{
+	TooYoungException(String msg)
+	{
+		super(msg);
+	}
+}
+class TooOldException extends RuntimeException 
+{
+	TooOldException(String msg)
+	{
+		super(msg);
+	}
+}
+class Test  
+{	
+	public static void main(String[] args)
+	{
+		Scanner sc = new Scanner(System.in);
+		System.out.println("Enter the age :");
+		int age = sc.nextInt();
+		if(age<18)
+			throw new TooYoungException("U r not eligible to vote");
+		else
+			throw new TooOldException("U r eligible to vote");
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

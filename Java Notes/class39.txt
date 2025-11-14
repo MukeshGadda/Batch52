@@ -1,0 +1,313 @@
+Q) Write a java program to perform sum of two binary numbers?
+
+input:
+	1010
+	0101
+
+output:
+	1111
+
+ex:
+---
+import java.util.Scanner;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Scanner sc = new Scanner(System.in);
+		
+		System.out.println("Enter the first binary number :");
+		String binary1 = sc.next(); // 1010
+		
+		System.out.println("Enter the second binary number :");
+		String binary2 = sc.next(); // 0101
+		
+		//convert binary to decimal 
+		int a = Integer.parseInt(binary1,2); 
+		int b = Integer.parseInt(binary2,2);
+		
+		int c = a + b;
+		
+		//convert decimal to binary 
+		String result = Integer.toBinaryString(c);
+		System.out.println(result);
+	}
+}
+
+Composition Program 
+===================
+class Engine 
+{
+	private String engineType;
+	
+	Engine(String engineType)
+	{
+		this.engineType = engineType;
+	}
+	public void startEngine()
+	{
+		System.out.println(engineType+" Engine Started");
+	}
+}
+class Car  
+{
+	private Engine engine;
+	Car(String engineType)
+	{
+		engine = new Engine(engineType);
+	}
+	public void startCar()
+	{
+		engine.startEngine();
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Car c = new Car("v8");
+		c.startCar();
+	}
+}
+
+Aggregation 
+===========
+class Engine 
+{
+	private String engineType;
+	
+	Engine(String engineType)
+	{
+		this.engineType = engineType;
+	}
+	public void startEngine()
+	{
+		System.out.println(engineType+" Engine Started");
+	}
+}
+class Car  
+{
+	private Engine engine;
+	Car(Engine engine)
+	{
+		this.engine = engine;
+	}
+	public void startCar()
+	{
+		engine.startEngine();
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Engine e = new Engine("v8");
+		Car c = new Car(e);
+		c.startCar();
+	}
+}
+
+Enum 
+====
+Enum is a group of named constants.
+
+Enum concept introduced in Java 1.5.
+
+Using Enum we can create our own datatype called enumerated datatype.
+
+When compare to old language enum, java enum is more powerful.
+
+To declare enum we will use enum keyword.
+
+syntax:
+-------
+	enum  <type_name>
+	{
+		value1,value2,value3,.....,valueN
+	}
+ex:
+	enum Months 
+	{	
+		JAN,FEB,MAR
+	}
+
+Internal implementation of enum 
+-------------------------------
+Every enum internally consider as class concept and it extends with java.lang.Enum(C).
+
+Every enum constant is a reference variable of enum type.
+
+ex:
+
+
+enum Months			public final class Months extends java.lang.Enum 
+{				{
+	JAN,FEB,MAR	=>		public static final Months JAN = new Months();
+}					public static final Months FEB = new Months();	
+					public static final Months MAR = new Months();
+				}
+
+Declaration and Usage of Enum 
+-----------------------------
+enum Months 
+{
+	JAN,FEB,MAR			
+}
+class Test
+{
+	public static void main(String[] args)
+	{
+		Months m = Months.JAN;	
+		System.out.println(m); // JAN 
+	}
+}	
+
+ex:
+---
+enum Months 
+{
+	JAN,FEB,MAR			
+}
+class Test
+{
+	public static void main(String[] args)
+	{
+		Months m = Months.FEB;	
+		 
+		switch(m)
+		{
+			case JAN : System.out.println("January"); break;
+			case FEB : System.out.println("February"); break;
+			case MAR : System.out.println("March"); break;
+		}
+	}
+}	
+
+java.lang.Enum 
+--------------
+The power to enum inherited from java.lang.Enum(C). 
+
+It contains following two methods.
+
+1) values() 
+-----------
+	It is a static method which returns group of constants from enum.
+
+2) ordinal() 
+-----------
+	It returns oridinal number.
+
+ex:
+---
+enum Drinks
+{
+		COLA,CAMPA,PEPSI
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Drinks[] d = Drinks.values();
+		
+		for(Drinks d1 : d )
+		{
+			System.out.println(d1+" ----------- "+d1.ordinal());
+		}
+	}
+}
+
+When compare to old language enum java enum is more powerful because in addition to constants we can declare variables, methods and constructors.
+
+ex:
+---
+enum Cloths
+{
+	SILK, COTTON, KHADI;
+		
+	Cloths()
+	{
+		System.out.println("constructor");
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Cloths c = Cloths.SILK;
+	}
+}
+
+
+ex:
+---
+enum Cloths
+{
+	SILK, COTTON, KHADI;
+		
+	static int i=10;
+	
+	public static void main(String[] args)
+	{
+		System.out.println(i); 
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,608 @@
+Q) When do we get NullPointerException?
+
+When our code attempts to read object reference which is not initialized then we will get NullPointerException.
+ex:
+	Test t=null;
+	t.methodOne(); // R.E NullPointerException 
+
+	Test t=null;
+	System.out.println(t.a); // R.E NullPointerException 
+
+	int[] arr=null;
+	System.out.println(arr[0]); // R.E NullPointerException 
+
+	ArrayList al = null;
+	System.out.println(al.get(0)); // R.E NullPointerException 
+
+	Test t =null;
+	synchronized(t)
+	{	
+	}
+	//R.E NullPointerException 
+
+To overcome this above limitations we need to do following things.
+
+1) Initialize an object before using it.
+
+2) Perform null checks before dereferencing of an object.
+
+3) Use Optional class to perform null checks gracefully.
+
+1) Initialize an object before using it
+----------------------------------------
+	Test t=new Test();
+	t.methodOne(); 
+
+	Test t=new Test();
+	System.out.println(t.a);  
+
+	int[] arr=new int[3];
+	System.out.println(arr[0]);  
+
+	ArrayList al = new ArrayList();
+	System.out.println(al.get(0)); 
+
+	Test t =new Test();
+	synchronized(t)
+	{	
+	}
+
+2) Perform null checks before dereferencing of an object
+--------------------------------------------------------
+class Test  
+{
+	int a=10;
+	
+	public static void main(String[] args) 
+	{
+		Test t = null;
+			
+		if(t==null)
+		{
+			t = new Test();
+		}
+		
+		System.out.println(t.a); // 10
+	}
+}
+
+Optional
+=========
+It is introduced in Java 8.
+
+It is a class which is present in java.util package.
+
+It is used to perform null checks.
+
+There are three ways to create object for Optional class.
+
+ex:
+	Optional<Object> optional = Optional.empty(); 
+	Optional<Object> optional = Optional.of();
+	Optional<Object> optional = Optional.ofNullable();
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Optional<Object> optional = Optional.empty();
+		System.out.println(optional);// Optional.empty
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str="Hi";
+		Optional<Object> optional = Optional.of(str);
+		System.out.println(optional);// Optional[Hi]
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str=null;
+		Optional<Object> optional = Optional.of(str);
+		System.out.println(optional);// R.E NullPointerException
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str="Hi";
+		Optional<Object> optional = Optional.ofNullable(str);
+		System.out.println(optional.orElse("Value Not Found")); // Hi 
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str=null;
+		Optional<Object> optional = Optional.ofNullable(str);
+		System.out.println(optional.orElse("Value Not Found")); // Value Not Found 
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str=null;
+		Optional<Object> optional = Optional.ofNullable(str);
+		System.out.println(optional.orElseThrow(()-> new NullPointerException("No Value")));  
+	}
+}
+
+
+ex:
+---
+import java.util.*;
+class Test  
+{
+	int a = 10;
+	public static void main(String[] args) 
+	{
+		Test t = null;
+		
+		Optional<Object> optional = Optional.ofNullable(t);
+		
+		if(!optional.isPresent())
+		{
+			t = new Test();
+		}
+		System.out.println(t.a); // 10
+	}
+}
+
+Interview Questions 
+===================
+
+1) Write a java program to create thread-safe singleton class?
+
+class Singleton 
+{
+	static Singleton single=null;
+	
+	private Singleton()
+	{
+		System.out.println("singleton constructor");
+	}
+	public synchronized static Singleton getInstance()
+	{
+		if(single==null)
+		{
+			single = new Singleton();
+		}
+		return single;
+	}
+	public static void display()
+	{
+		System.out.println("display-method");
+	}
+}
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Runnable task = ()->{
+								Singleton s = Singleton.getInstance();
+								s.display();
+							};
+		
+		Thread t1 = new Thread(task);
+		Thread t2 = new Thread(task);
+		Thread t3 = new Thread(task);
+		
+		t1.start();
+		t2.start();
+		t3.start();
+	}
+}
+
+
+
+2) Write a java program to create user defined exception and demonstrate it's meaning throw and catch it?
+
+import java.util.Scanner;
+class InvalidAgeException extends RuntimeException 
+{
+	public InvalidAgeException(String msg)
+	{
+		super(msg);
+	}
+}
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Scanner sc = new Scanner(System.in);
+		System.out.println("Enter the age :");
+		int age = sc.nextInt();//7
+		try
+		{
+			validate(age);
+		}
+		catch (InvalidAgeException iae)
+		{
+			System.out.println("Exception occured : "+iae.getMessage());
+		}
+	}
+	public static void validate(int age)
+	{
+		if(age<18)
+		throw new InvalidAgeException("You are not eligible to vote");
+		else
+			System.out.println("You are eligible to vote");
+	}
+}
+
+
+3) Illustrate diamond problem in multiple inheritance?
+
+The Diamond Problem in Java refers to a situation that can happen with multiple inheritance, where a class inherits from two classes that both inherit from the same parent class. This creates a "diamond-shaped" inheritance structure.
+
+To sove the diamond problem in multiple inheritance we need to use default methods in interface.
+
+    A
+   / \
+  B   C
+   \ /
+    D
+
+
+interface A
+{
+	default void m1()
+	{
+		System.out.println("A-M1-Method");
+	}
+}
+interface B extends A 
+{
+	default void m1()
+	{
+		System.out.println("B-M1-Method");
+	}
+}
+interface C extends A 
+{
+	default void m1()
+	{
+		System.out.println("C-M1-Method");
+	}
+}
+class D implements B,C
+{
+	@Override 
+	public void m1()
+	{
+		B.super.m1();
+		C.super.m1();
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		D d = new D();
+		d.m1();
+	}
+}
+
+
+4) Write a java program using multi-label switch case in java?
+
+ex:
+---
+import java.util.Scanner;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Scanner sc = new Scanner(System.in);
+		System.out.println("Enter the day :");
+		String day = sc.next().toLowerCase();
+		
+		switch(day)
+		{
+			case "monday","tuesday","wednesday","thursday","friday" ->
+					System.out.println("Week Days");
+			
+			case "saturday","sunday" -> System.out.println("Weekends");
+			
+			default -> System.out.println("Invalid Day");
+		}
+	}
+}
+
+
+
+5) Iterate over a Map (any key and value samples) using stream functions and lamda expression?
+
+import java.util.*;
+import java.util.stream.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Map<Integer,String> map = Map.of(1,"one",5,"five",2,"two");
+		
+		map.entrySet()
+			.stream()
+			.forEach(entry -> System.out.println(entry.getKey()+"="+entry.getValue()));
+	}
+}
+
+
+6) Write a java program to write and read from text file?
+
+import java.io.*;
+class Test 
+{
+	static final String FILE_NAME="abc.txt";
+	
+	public static void main(String[] args)
+	{
+		writeToFile();
+		System.out.println("=============");
+		readFromFile();
+	}
+	public static void writeToFile()
+	{
+		try(BufferedWriter bw = new BufferedWriter(new FileWriter(FILE_NAME));)
+		{
+			bw.write("No,Name,Address");
+			bw.newLine();
+			bw.write("101,Alan,Texas");
+			bw.newLine();
+			bw.write("102,Jose,Florida");
+			bw.newLine();
+			bw.write("103,Mark,Chicago");
+			bw.flush();
+			System.out.println("Records Inserted");
+		}
+		catch (IOException ioe)
+		{
+			ioe.printStackTrace();
+		}
+	}
+	public static void readFromFile()
+	{
+		try(BufferedReader br = new BufferedReader(new FileReader(FILE_NAME));)
+		{
+			System.out.println("Records Are :");
+			String line;
+			while((line = br.readLine())!=null)
+			{
+				String[] sarr = line.split(",");
+				if(sarr.length==3)
+				{
+					System.out.println(sarr[0]+" "+sarr[1]+" "+sarr[2]);
+				}
+			}
+		}
+		catch (IOException ioe)
+		{
+			ioe.printStackTrace();
+		}
+	}
+}
+
+7) Write a java program to display employees information in ascending order of employee id?
+
+
+import java.util.*;
+import java.util.stream.*;
+class Employee 
+{
+	private int empId;
+	private String empName;
+	private double empSal;
+	
+	public Employee(int empId,String empName,double empSal)
+	{
+		this.empId=empId;
+		this.empName=empName;
+		this.empSal=empSal;
+	}
+	public int getEmpId()
+	{
+		return empId;
+	}
+	public String getEmpName()
+	{
+		return empName;
+	}
+	public double getEmpSal()
+	{
+		return empSal;
+	}
+	public String toString()
+	{
+			return empId+" "+empName+" "+empSal;
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		List<Employee> list = new ArrayList<Employee>();
+		list.add(new Employee(104,"Jack",4000d));
+		list.add(new Employee(102,"Jack",2000d));
+		list.add(new Employee(103,"Jack",3000d));
+		list.add(new Employee(101,"Jack",1000d));
+		
+		List<Employee> newList = list.stream()
+				.sorted(Comparator.comparingInt(Employee::getEmpId)).collect(Collectors.toList());
+		
+		newList.forEach(e -> System.out.println(e));
+	}
+}
+
+
+8) Write a sample to sort data (numbers) in an 2-dimensional array[4*5].?
+
+input:
+	9 2 6 
+	1 8 4
+	3 7 5 
+output:
+	1 2 3
+	4 5 6
+	7 8 9 
+
+
+import java.util.Arrays;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		int[][] arr = {{9,2,6},{1,8,4},{3,7,5}};
+		
+		int rows = arr.length;
+		int cols = arr[0].length;
+		int size = rows*cols;
+		
+		int[] flat = new int[size];
+		
+		//take the data from 2-d array and store in s-d array
+		int index=0;
+		for(int i=0;i<rows;i++)
+		{
+			for(int j=0;j<cols;j++)
+			{
+				flat[index++]=arr[i][j];
+			}
+		}
+		
+		//sorting 
+		Arrays.sort(flat);
+		
+		//storing s-d array to 2-d array
+		int idx=0;
+		for(int i=0;i<rows;i++)
+		{
+			for(int j=0;j<cols;j++)
+			{
+				arr[i][j]=flat[idx++];
+				System.out.print(arr[i][j]+" ");
+			}
+			//new line 
+			System.out.println();
+		}
+				
+	}
+}
+
+
+
+
+9)Write a java program to find and print the first element in sorted list ? Hint use Streams.
+
+input:
+	5 8 1 3 9 2 
+
+output:
+	1 
+
+import java.util.*;
+import java.util.stream.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		List<Integer> list = List.of(5,8,1,3,9,2); 
+		
+		Optional<Integer> optional = list.stream().sorted().findFirst();
+	
+		System.out.println(optional.get());// 1 
+	}
+}
+
+
+
+
+
+
+10) Write a java program to check two LinkedList are equals?
+
+import java.util.*;
+import java.util.stream.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		LinkedList<String> ll1 = new LinkedList<String>();
+		ll1.add("one");
+		ll1.add("two");
+		LinkedList<String> ll2 = new LinkedList<String>();
+		ll2.add("one");
+		ll2.add("two");
+		
+		if(ll1.equals(ll2))
+			System.out.println("Both are same");
+		else
+			System.out.println("Both are not same");
+	}
+}
+
+11) Merge two sorted list into a single sorted list using java streams?
+
+input:
+	1 3 5 7 9
+	2 4 6 8 10
+
+
+import java.util.*;
+import java.util.stream.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		List<Integer> list1 = List.of(1,3,5,7,9);
+		List<Integer> list2 = List.of(2,4,6,8,10);
+		
+		List<Integer> list = Stream.concat(list1.stream(),list2.stream()).collect(Collectors.toList());
+
+		list.forEach(e -> System.out.print(e+" "));
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

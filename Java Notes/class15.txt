@@ -1,0 +1,161 @@
+Fully Qualified Name 
+=====================
+If we declare any class or interface along with package name is called fully qualified name.
+ex:
+	java.lang.System(C)
+	java.io.Serializable(I)
+
+Fully qualified name is used to improve readability of our code.
+
+In real world scenario we need to use fully qualified name when a class or interface present in two different packages.
+
+ex:
+--
+	java.util.Date(C)
+	java.sql.Date(C) 
+
+ex:
+---
+class  Test
+{
+	public static void main(String[] args)
+	{
+		java.util.Date d = new java.util.Date();
+		System.out.println(d); 
+	}
+}
+
+Import statements 
+=================
+Import statement is used to bring classes or interfaces or entire packages in a current scope of a java program. It allows us to declare their names directly without fully qualified name.
+
+In java, we have three types of import statements.
+
+1) Explicit class import 
+
+2) Implicit class import 
+
+3) Static import 
+
+1) Explicit class import 
+------------------------
+This type of import statement is highly recommanded to use because it improves readability of our code.
+
+ex:
+---
+import java.util.Date;
+class  Test
+{
+	public static void main(String[] args)
+	{
+		Date d = new Date();
+		System.out.println(d); 
+	}
+}
+
+Note:
+----
+The java.time package was introduced in Java 8. 
+
+This package provides a new Date and Time API, designed to address the shortcomings of the older java.util.Date and java.util.Calendar classes.  
+
+ex:
+---
+import java.time.LocalDate;
+class  Test
+{
+	public static void main(String[] args)
+	{
+		LocalDate date = LocalDate.now();
+		System.out.println(date);
+	}
+}
+
+ex:
+---
+import java.time.LocalDate;
+import java.time.LocalTime;
+class  Test
+{
+	public static void main(String[] args)
+	{
+		LocalDate date = LocalDate.now();
+		System.out.println(date);
+
+		LocalTime time = LocalTime.now();
+		System.out.println(time);		
+	}
+}
+
+2) Implicit class import 
+---------------------------
+This type of import statement is not recommanded ot use because it reduce readability of our code.
+
+ex:
+---
+import java.time.*;
+import java.util.*;
+class  Test
+{
+	public static void main(String[] args)
+	{
+		Date d = new Date();
+		System.out.println(d);
+
+		LocalDate date = LocalDate.now();
+		System.out.println(date);
+
+		LocalTime time = LocalTime.now();
+		System.out.println(time);		
+	}
+}
+
+3) Static import
+-----------------
+Using static import we can call static members directly.
+
+Often use of static import makes our program complex and unreadable. 
+
+ex:
+----
+import static java.lang.System.*;
+class  Test
+{
+	public static void main(String[] args)
+	{
+		out.println("stmt1");
+		out.println("stmt2");
+		out.println("stmt3");				
+	}
+}
+
+ex:
+---
+import static java.lang.System.*;
+class  Test
+{
+	public static void main(String[] args)
+	{
+		out.println("stmt1");
+		exit(0);
+		out.println("stmt3");				
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

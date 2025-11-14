@@ -1,0 +1,776 @@
+Singleton class 
+===============
+A class which allows us to create only one object is called singleton class.
+
+It is a design pattern which ensures that a class must have only one instance.
+
+It is used to improve the performance of an application.
+
+To create a singleton class we required private constructor and static method.
+
+ex:
+---
+class Singleton
+{
+	static Singleton single=null;
+	
+	private Singleton()
+	{	
+	}
+	
+	public static Singleton getInstance()
+	{
+		if(single==null)
+		{
+			single = new Singleton();
+		}
+		return single;
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Singleton s1 = Singleton.getInstance();
+		System.out.println(s1.hashCode());
+		
+		Singleton s2 = Singleton.getInstance();
+		System.out.println(s2.hashCode());
+		
+	}
+}
+
+java.io package 
+===============
+
+File
+======
+File class checks is there any abc.txt file already exist or not. If it is not exist then it won't create any physical file.
+ex:
+	File f = new File("abc.txt");
+ex:
+---
+import java.io.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		File f = new File("abc.txt");
+		System.out.println(f.exists()); // false
+	}
+}
+
+File object can be used to create a physical file.
+
+ex:
+---
+import java.io.*;
+class Test 
+{
+	public static void main(String[] args)throws IOException
+	{
+		File f = new File("abc.txt");
+		System.out.println(f.exists()); // false
+		
+		f.createNewFile();
+		System.out.println(f.exists()); // true 
+	}
+}
+
+File object can be used to create a directory.
+
+ex:
+--
+import java.io.*;
+class Test 
+{
+	public static void main(String[] args)throws IOException
+	{
+		File f = new File("ihub");
+		System.out.println(f.exists()); // false
+		
+		f.mkdir();
+		System.out.println(f.exists()); // true 
+	}
+}
+
+FileWriter 
+==========
+It is used to insert character oriented data into a file.
+
+constructor 
+----------
+	FileWriter fw = new FileWriter(File f);
+Note:
+-----
+	If that file is not available then FileWriter will create a physical file.
+
+Methods
+-------
+
+1) write(int ch)
+----------------
+	It is used to insert single character into a file.
+
+2) write(char[] ch)
+-------------------
+	It is used to insert array of characters into a file.
+
+3) write(String s)
+-------------------
+	It is used to insert string into a file.
+
+4) flush()
+----------
+	It gives guarante that last character of a file is also inserted.
+
+5) close() 
+---------
+	It is used to close FileWriter object.
+
+ex:
+----
+import java.io.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		try(FileWriter fw = new FileWriter("aaa.txt");)
+		{
+			fw.write(98);//b
+			
+			fw.write("\n");
+			
+			char[] ch={'a','b','c'};
+			fw.write(ch);
+			
+			fw.write("\n");
+			
+			fw.write("ihub");
+			
+			fw.flush();
+			
+			System.out.println("Please check the location");
+		}
+		catch (IOException ioe)
+		{
+			ioe.printStackTrace();
+		}
+	}
+}
+
+FileReader 
+==========
+It is used to read character oriented data from a file.
+
+constructor
+-----------
+	FileReader fr = new FileReader(File f);
+
+Methods
+-------
+
+1) read()
+--------
+	It reads next character from a file and returns unicode value.
+	If next character is not available then it will return -1.
+
+2) read(char[] ch)
+------------------
+	It is used to read collection of characters from a file.
+
+3) close()
+------------
+	It is used to close FileReader object.
+
+ex:
+---
+import java.io.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		try(FileReader fr = new FileReader("aaa.txt");)
+		{
+			int i = fr.read();
+			while(i!=-1)
+			{
+				System.out.print((char)i);
+				i=fr.read();
+			}
+		}
+		catch (IOException ioe)
+		{
+			ioe.printStackTrace();
+		}
+	}
+}
+
+Limitations with FileWriter and FileReader 
+==========================================
+While inserting the data using FileWriter we need to insert line seperators(\n) which is very headache for the programmer.
+
+While reading the data using FileReader we need to read character by character which is not convenient to the programmer.
+
+To overcome above limitations Sun Micro System introduced BufferedWriter and BufferedReader.
+
+BufferedWriter
+---------------
+It is used to insert character oriented data into a file.
+
+constructor 
+----------
+	BufferedWriter bw = new BufferedWriter(Writer w);
+
+Note:
+-----
+	BufferedWriter can't communicate with file directly. 
+	It takes the support of Writer object.
+
+Methods 
+-------
+
+1) write(int ch)
+----------------
+	It is used to insert single character into a file.
+
+2) write(char[] ch)
+-------------------
+	It is used to insert array of characters into a file.
+
+3) write(String s)
+-------------------
+	It is used to insert string into a file.
+
+4) flush()
+----------
+	It gives guarante that last character of a file is also inserted.
+
+5) close() 
+---------
+	It is used to close BufferedWriter object.
+
+6) newLine()
+------------
+	It is used to insert new line in a file.
+
+ex:
+---
+import java.io.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		try(BufferedWriter bw = new BufferedWriter(new FileWriter("bbb.txt"));)
+		{
+			bw.write(98); // b
+			bw.newLine();
+			
+			char[] ch={'a','b','c'};
+			bw.write(ch);
+			bw.newLine();
+			
+			bw.write("talent");
+			
+			bw.flush();
+			
+			System.out.println("Please check the location");
+		}
+		catch (IOException ioe)
+		{
+			ioe.printStackTrace();
+		}
+	}
+}
+
+BufferedReader 
+==============
+It is enhanced reader to read character oriented data from a file.
+
+constructor
+-----------
+	BufferedReader br = new BufferedReader(Reader r);
+Note:
+-----
+	BufferedReader can't communicate with file directly.
+	It takes the support of Reader object.
+
+The main advantage of BufferedReader over FileReader is we can read line by line instead of character by character. 
+
+
+Methods
+-------
+
+1) read()
+--------
+	It reads next character from a file and returns unicode value.
+	If next character is not available then it will return -1.
+
+2) read(char[] ch)
+------------------
+	It is used to read collection of characters from a file.
+
+3) close()
+------------
+	It is used to close FileReader object.
+
+4) readLine()
+-------------
+	It is used to read next line from a file.
+	If next line is not available then it will return null.
+
+ex:
+---
+import java.io.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		try(BufferedReader br = new BufferedReader(new FileReader("bbb.txt"));)
+		{
+			String line = br.readLine();
+			while(line!=null)
+			{
+				System.out.println(line);
+				line = br.readLine();
+			}
+		}
+		catch (IOException ioe)
+		{
+			ioe.printStackTrace();
+		}
+	}
+}
+
+PrintWriter 
+===========
+It is enhanced writer to write character oriented data into a file.
+
+constructor
+-----------
+	PrintWriter pw = new PrintWriter(Writer w);
+	PrintWriter pw = new PrintWriter(File f);
+
+Note:
+-----
+	PrintWriter can communicate with file directly. 
+	PrintWriter can take the support of Writer object.
+
+The main advantage of PrintWriter over FileWriter and BufferedWriter is using PrintWriter we can insert any type of data.If we have primitive values to insert then PrintWriter is recommanded to use.
+
+methods
+-------
+write(int ch)
+write(char[] ch)
+write(String s)
+flush()
+close() 
+
+print(int i)
+print(char ch)
+print(double d)
+print(boolean b)
+print(String s)
+
+println(int i)
+println(char ch)
+println(double d)
+println(boolean b)
+println(String s)
+
+ex:
+---
+import java.io.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		try(PrintWriter pw = new PrintWriter("ccc.txt");)
+		{
+			pw.write(98);//b
+			pw.println(98);//98
+			pw.println('a');//a
+			pw.println(10.5d);//10.5
+			pw.println(true);//true
+			pw.println("Hi");//Hi
+			pw.flush();
+			System.out.println("Please check the location");
+		}
+		catch (IOException ioe)
+		{
+			ioe.printStackTrace();
+		}
+	}
+}
+
+Q) Write a java program to copy the data from one file to another file?
+
+input:
+	source.txt
+	----------
+	a
+	ab
+	abc
+
+
+import java.io.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		try(
+			FileInputStream fis = new FileInputStream("source.txt");
+			FileOutputStream fos = new FileOutputStream("destination.txt");
+			)
+		{		
+			int byteReads=0;
+			while((byteReads=fis.read())!=-1)
+			{
+				fos.write(byteReads);
+			}
+			System.out.println("Data Copied");
+		}
+		catch (IOException ioe)
+		{
+			ioe.printStackTrace();
+		}
+	}
+}
+
+Various ways to provide input values 
+====================================
+There are four ways to provide input values.
+
+1) Command line argument 
+
+2) BufferedReader class 
+
+3) Console class 
+
+4) Scanner class 
+
+1) Command line argument 
+------------------------
+class Test 
+{
+	public static void main(String[] args)
+	{
+		String name = args[0];
+		System.out.println("Welcome :"+name);
+	}
+}
+o/p:
+	javac   Test.java
+	java    Test  DennisRitchie 
+
+2) BufferedReader class
+------------------------
+import java.io.*;
+class Test 
+{
+	public static void main(String[] args)throws IOException
+	{
+		BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+		System.out.println("Enter the name :");
+		String name = br.readLine();
+		System.out.println("Welcome :"+name);
+	}
+}
+
+3) Console class 
+-----------------
+import java.io.*;
+class Test 
+{
+	public static void main(String[] args)throws IOException
+	{
+		Console c = System.console();
+		System.out.println("Enter the name :");
+		String name = c.readLine();
+		System.out.println("Welcome :"+name);
+	}
+}
+
+4) Scanner class 
+-----------------
+import java.util.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Scanner sc = new Scanner(System.in);
+		System.out.println("Enter the no :");
+		int no = sc.nextInt();
+		
+		System.out.println("Enter the name :");
+		String name = sc.next();
+		
+		System.out.println("Enter the fee :");
+		double fee =sc.nextDouble();
+		
+		System.out.println(no+" "+name+" "+fee);
+	}
+}
+
+
+Serialization 
+===============
+The process of storing object data into a file is called serialization.
+
+Converting object state to file state is called serialization.
+
+To perform serialization we required ObjectOutputStream and FileOutputStream.
+
+We can perform serialization only for serialized objects.
+
+To create serialized object our class must implements Serializable interface.
+
+Serializable is a marker interface which does not have any methods and constants.
+
+Using Serializable interface we will get some ability from JVM.
+
+Diagram: class46.1
+
+
+ex:
+----
+import java.io.*;
+class Person implements Serializable
+{
+	private int age;
+	private String name;
+	Person(int age,String name)
+	{
+		this.age=age;
+		this.name=name;
+	}
+	public String toString()
+	{
+		return age+" "+name;
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Person p = new Person(29,"Alan");
+		
+		try(ObjectOutputStream oos=new 
+			ObjectOutputStream(new FileOutputStream("abc.txt"));)
+		{
+			oos.writeObject(p);
+			System.out.println("Serialization Done");
+		}
+		catch (IOException ioe)
+		{
+			ioe.printStackTrace();
+		}
+	}
+}
+
+transient
+--------
+Transient means "not serialized".
+
+If we don't to perform serialization on perticular variable then we need to declare that variable as transient. But JVM will insert default values for that variable.
+
+ex:
+---
+import java.io.*;
+class Person implements Serializable
+{
+	private int age;
+	private String name;
+	transient private String address;
+	
+	Person(int age,String name,String address)
+	{
+		this.age=age;
+		this.name=name;
+		this.address=address;
+	}
+	public String toString()
+	{
+		return age+" "+name+" "+address;
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Person p = new Person(29,"Alan","USA");
+		
+		try(ObjectOutputStream oos=new 
+			ObjectOutputStream(new FileOutputStream("abc.txt"));)
+		{
+			oos.writeObject(p);
+			System.out.println("Serialization Done");
+		}
+		catch (IOException ioe)
+		{
+			ioe.printStackTrace();
+		}
+	}
+}
+
+Deserialization 
+===============
+The process of taking the data from a file and representing an object is called deserialization.
+
+Converting file state to object state is called deserialization.
+
+To perform deserialization we required ObjectInputStream and FileInputStream.
+
+We can perform deserialization only for serialized objects.
+
+To create serialized object our class must implements Serializable interface.
+
+Serializable is a marker interface which does not have any methods and constants.
+
+Using Serializable interface we will get some ability from JVM.
+
+Diagram: class46.2
+
+
+import java.io.*;
+class Person implements Serializable
+{
+	private int age;
+	private String name;
+	transient private String address;
+	
+	Person(int age,String name,String address)
+	{
+		this.age=age;
+		this.name=name;
+		this.address=address;
+	}
+	public String toString()
+	{
+		return age+" "+name+" "+address;
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		
+		try(ObjectInputStream ois=new 
+			ObjectInputStream(new FileInputStream("abc.txt"));)
+		{
+			Person p = (Person)ois.readObject();
+			System.out.println(p);
+		}
+		catch (IOException | ClassNotFoundException  e)
+		{
+			e.printStackTrace();
+		}
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

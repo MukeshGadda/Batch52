@@ -1,0 +1,298 @@
+Q) Write a java program to find out three highest elements from given array?
+
+input:
+	8 1 9 6 2 7 5
+
+output
+	9 8 7 
+
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int[] arr={8,1,9,6,2,7,5};
+		
+		int firstElement=Integer.MIN_VALUE;
+		int secondElement=Integer.MIN_VALUE;
+		int thirdElement=Integer.MIN_VALUE;
+		
+		for(int i : arr)
+		{
+			if(i>firstElement)
+			{
+				thirdElement=secondElement;
+				secondElement=firstElement;
+				firstElement=i;
+			}
+			else if(i>secondElement)
+			{
+				thirdElement=secondElement;
+				secondElement=i;
+			}
+			else if(i>thirdElement)
+			{
+				thirdElement=i;
+			}
+		}
+		System.out.println(firstElement+" "+secondElement+" "+thirdElement);
+	}
+}
+
+Q) Write a java program to display pair of elements equals to given sum ?
+
+input:
+	arr = 8 1 9 6 2 7 5
+	sum = 10
+output
+	8 2 
+	1 9 
+
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int[] arr={8,1,9,6,2,7,5};
+		int sum = 10;
+		
+		for(int i=0;i<arr.length;i++)
+		{
+			for(int j=i+1;j<arr.length;j++)
+			{
+				if(arr[i]+arr[j]==sum)
+				{
+					System.out.println(arr[i]+" "+arr[j]);
+				}
+			}
+		}
+	}
+}
+
+Q) Write a java program to display triplets of elements equals to given sum ?
+
+input:
+	arr = 8 1 9 6 2 7 5
+	sum = 10
+output
+	1 2 7
+
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int[] arr={8,1,9,6,2,7,5};
+		int sum = 10;
+		
+		for(int i=0;i<arr.length;i++)
+		{
+			for(int j=i+1;j<arr.length;j++)
+			{
+				for(int k=j+1;k<arr.length;k++)
+				{
+					if(arr[i]+arr[j]+arr[k]==sum)
+					{
+						System.out.println(arr[i]+" "+arr[j]+" "+arr[k]);
+					}
+				}
+			}
+		}
+	}
+}
+
+Q) Write a java program to find out leader elements from given array?
+
+input:
+	3 7 42 9 16 4 8
+
+output:
+	42 16 8
+
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int[] arr={3,7,42,9,16,4,8};
+		
+		
+		for(int i=0;i<arr.length;i++)
+		{
+			boolean flag=false;
+			for(int j=i+1;j<arr.length;j++)
+			{
+				if(arr[i]>arr[j])
+				{
+					flag=true;
+				}
+				else
+				{
+					break;
+				}
+			}
+			if(flag==true)
+				System.out.print(arr[i]+" ");
+		}
+		System.out.print(arr[arr.length-1]);
+	}
+}
+
+Q) Write a java program to find missing elements from given array?
+
+input:
+	6 1 7 3 5 2 
+
+output:
+	4
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int[] arr={6,1,7,3,5,2}; 
+		
+		int sum_of_arr  = arr.length+1;
+		
+		int sum = (sum_of_arr * (sum_of_arr + 1))/2;
+		
+		for(int i: arr)
+		{
+			sum-=i;  
+		}
+		System.out.println(sum);
+	}
+}
+
+
+Q) Write a java program to display unique elements from given array?
+
+input:
+	5 2 3 9 6 1 3 2 5 7 
+
+output:
+	9 6 1 7 
+
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int[] arr={5,2,3,9,6,1,3,2,5,7}; 
+		
+		for(int i=0;i<arr.length;i++)
+		{
+			int cnt=0;
+			for(int j=0;j<arr.length;j++)
+			{
+				if(arr[i]==arr[j])
+				{
+					cnt++;
+				}
+			}
+			if(cnt==1)
+				System.out.print(arr[i]+" ");
+		}
+	}
+}
+
+
+Q) Write a java program to find out most repeating element from given array?
+
+input:
+	5 2 9 1 2 6 2 7 2 4 9 2 
+
+output:
+	2 repeating for 5 times
+
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int[] arr={5,2,9,1,2,6,2,7,2,4,9,2}; 
+		
+		int element=0;
+		int maxCount=0;
+		
+		for(int i=0;i<arr.length;i++)
+		{
+			int cnt=0;
+			for(int j=0;j<arr.length;j++)
+			{
+				if(arr[i]==arr[j])
+				{
+					cnt++;
+				}
+			}
+			if(cnt>maxCount)
+			{
+				maxCount=cnt;
+				element=arr[i];
+			}
+		}
+		System.out.println(element+" is repeating for "+maxCount+" times");
+	}
+}
+
+Assignment 
+==========
+Q) Write a java program to display duplicate elements from given array?
+
+input:
+	5 9 6 4 2 3 6 5 9 
+
+output:
+	5 9 6 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Q) Write a java program to identify and print all elements in an array that are greater
+than both their immediate predecessors and successors, considering the first and
+last elements as having only one neighbor?
+
+Input:
+	1 3 20 4 75 0 90
+Output:
+	20 75 90
+
+
+
+
+Q) Write a java program to determine the smallest number of coins needed to total 
+86 rupees. Use the denominations provided in the array {1,2,5,10}? 
+ 
+Output: 
+ 	1 coin(s) of 1 rupee(s) 
+ 	1 coin(s) of 5 rupee(s) 
+ 	8 coin(s) of 10 rupee(s)

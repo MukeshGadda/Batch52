@@ -1,0 +1,343 @@
+Method Overloading 
+==================
+Having same method name with different parameters or signatures in a single class is called method overloading.
+
+All methods present in a class are called overloaded methods.
+
+Method overloading reduces complexity of the programming.
+
+Method resolution will taken care by a compiler based on reference type.
+
+ex:
+---
+class MeeSeva 
+{
+	//overloaded methods 
+	public void search(int voterId)
+	{
+		System.out.println("Details Found via VoterId");
+	}
+	public void search(String houseNo)
+	{
+		System.out.println("Details Found via houseNo");
+	}
+	public void search(long aadharNo)
+	{
+		System.out.println("Details Found via aadharNo");
+	}
+}
+class  Test 
+{
+	public static void main(String[] args) 
+	{
+		MeeSeva ms =new MeeSeva();
+		ms.search(123);
+		ms.search("1-4-614/3");
+		ms.search(12345L);
+	}
+}
+
+
+Q) Can we overload main method in java?
+
+Yes, we can overload main method in java but JVM always execute main method with String[] argument only.
+
+ex:
+---
+class  Test 
+{
+	public static void main(String[] args) 
+	{
+		System.out.println("String[] args");
+	}
+	public static void main(int[] iargs) 
+	{
+		System.out.println("int[] iargs");
+	}
+}
+
+
+Method Overriding 
+=================
+Having same method name with same parameters in two different classes are is called method overriding.
+
+Methods which are present in a parent class are called overridden methods.
+
+Methods which are present in a child class are called overriding methods.
+
+Method resolution will taken care by a JVM based on runtime object.
+
+ex:
+---
+class Parent 
+{
+	//overridden methods
+	public void property()
+	{
+		System.out.println("Cash+Land+House");
+	}
+	public void marry()
+	{
+		System.out.println("Trisha");
+	}
+}
+class Child extends Parent 
+{
+	//overridding methods 
+	@Override
+	public void marry()
+	{
+		System.out.println("Rashmika");
+	}
+}
+class Test
+{
+	public static void main(String[] args)
+	{
+		Parent p = new Parent();
+		p.property(); // Cash+Land+House
+		p.marry(); // Trisha 
+		
+		Child c = new Child();
+		c.property(); // Cash+Land+House
+		c.marry(); // Rashmika 
+		
+		Parent p1 = new Child();
+		p1.property(); // Cash+Land+House
+		p1.marry(); // Rashmika
+	}
+}
+
+ex:2
+----
+class Parent 
+{
+	public void property()
+	{
+		System.out.println("House-Not For Sale");
+	}
+}
+class Child extends Parent 
+{
+	@Override 
+	public void property()
+	{
+		System.out.println("House- For Sale");
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Parent p = new Parent();
+		p.property(); // House-Not For Sale 
+		
+		Child c = new Child();
+		c.property(); // House-For Sale
+		
+		Parent p1 = new Child();
+		p1.property(); // House-For Sale
+	}
+}
+
+If we declare any method as final then overriding of that method is not possible.
+
+ex:3
+----
+class Parent 
+{
+	public final void property()
+	{
+		System.out.println("House-Not For Sale");
+	}
+}
+class Child extends Parent 
+{
+	@Override 
+	public void property()
+	{
+		System.out.println("House- For Sale");
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Parent p = new Parent();
+		p.property(); // House-Not For Sale 
+		
+		Child c = new Child();
+		c.property(); // House-For Sale
+		
+		Parent p1 = new Child();
+		p1.property(); // House-For Sale
+	}
+}
+o/p:
+	C.T.E : Overriden methods is final 
+
+Note:
+-----
+If parent don't want to give any property to child then declare that property as private.
+ex:
+	class Parent 
+	{
+		private void property()
+		{
+			System.out.println("House-Not For Sale");
+		}
+	}
+
+
+Method Hiding 
+=============
+Method hiding is exactly same as method overriding with following differences.
+
+Method overriding 				Method hiding 
+----------------				-------------
+Methods should be non-static.			Methods should be static.
+
+Method resolution will taken care by a		Method resolution will taken care by a  
+JVM based on runtime object.			compiler based on reference type.
+
+It is also known as runtime polymorphism,	It is also known as static polymorphism	
+dynamic polymorphism or late binding.		compile time polymorphism or early binding.
+
+ex:
+---
+class Parent 
+{
+	//overridden methods
+	public static void property()
+	{
+		System.out.println("Cash+Land+House");
+	}
+	public static void marry()
+	{
+		System.out.println("Trisha");
+	}
+}
+class Child extends Parent 
+{
+	//overridding methods
+	public static void marry()
+	{
+		System.out.println("Rashmika");
+	}
+}
+class Test
+{
+	public static void main(String[] args)
+	{
+		Parent p = new Parent();
+		p.property(); // Cash+Land+House
+		p.marry(); // Trisha 
+		
+		Child c = new Child();
+		c.property(); // Cash+Land+House
+		c.marry(); // Rashmika 
+		
+		Parent p1 = new Child();
+		p1.property(); // Cash+Land+House
+		p1.marry(); // Trisha 
+	}
+}
+
+Q) Can we override main method in java?
+
+No, we can't override main method in java because it is static.
+
+
+Polymorphism 
+=============
+Polymorphism has taken from Greek word.
+
+Here poly means many and morphism means forms.
+
+The ability to represent in different forms is called polymorphism.
+
+Diagram: class36.1
+
+The main objective of polymorphism is to provide flexibility.
+
+In java, polymorphism is divided into two types.
+
+1) Compile time polymorphism 
+
+2) Runtime polymorphism
+
+
+1) Compile time polymorphism
+----------------------------
+A polymorphism which exhibits at compile time is called compile time polymorphism.
+
+It is also known static polymorhpism or early binding.
+
+ex:
+	Method overloading 
+	Method Hiding
+
+
+2) Runtime polymorphism
+-----------------------
+A polymorphism which exhibits at runtime is called runtime polymorphism.
+
+It is also known as dynamic polymorphism or late binding.
+
+ex:
+	Method overriding 
+
+
+Diagram: class36.2
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

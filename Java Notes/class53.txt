@@ -1,0 +1,647 @@
+Java 8 Features
+===============
+
+Functional Interface
+====================
+Functional interface introduced in Java 8.
+
+Interface which contains only one abstract method is called functional interface.
+
+We have following list of functional interfaces.
+ex:
+	Runnable 
+	Comparable 
+	ActionListener 
+	and etc.
+
+It can have any number of default methods and static methods.
+
+It is also known as SAM  or Single Abstract Method interface. 
+	
+The main objective of functional interface is to achieve functional programming.
+ex:
+	a=f1(){}
+
+	f1(f2(){})
+	{
+	}
+@FunctionalInterface annotation is used to declare functional interface which is optional.
+
+ex:
+---
+@FunctionalInterface 
+interface Animal
+{
+	public abstract void sound();
+}
+class Dog implements Animal
+{
+	public void sound()
+	{
+		System.out.println("Bow Bow");
+	}
+}
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Animal a = new Dog();	
+		a.sound();
+	}
+}
+
+ex:
+---
+@FunctionalInterface 
+interface Animal
+{
+	public abstract void sound();
+}
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Animal a = new Animal()
+		{
+			public void sound()
+			{
+				System.out.println("Meow Meow");
+			}
+		};
+		a.sound();
+	}
+}
+
+Lamda Expression 
+=================
+Lamda Expression introduced in Java 8.
+
+Lamda Expression is used to concise the code.
+
+We can use lamda expression when we have functional interface.
+
+The main objective of lamda expression is to achieve functional programming.
+
+Lamda expression consider as method.
+
+Lamda expression does not allow name, returntype and modifier.
+
+ex:
+	Java Method 
+	-----------
+	public void m1()
+	{
+		System.out.println("Hi");
+	}
+	
+	Lamda Expression
+	----------------
+	()->
+	{
+		System.out.println("Hi");
+	};
+
+ex:
+---
+@FunctionalInterface 
+interface Animal
+{
+	public abstract void sound();
+}
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Animal a = ()->{ 
+				System.out.println("Bow Bow"); 
+			    };
+		a.sound();
+	}
+}
+
+ex:
+---
+@FunctionalInterface 
+interface A
+{
+	public abstract void sum(int i,int j);
+}
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		A a = (int i,int j)->{ 
+						System.out.println(i+j); 
+						};
+		a.sum(10,20);
+	}
+}
+
+ex:
+---
+@FunctionalInterface 
+interface A
+{
+	public abstract int sum(int i,int j);
+}
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		A a = (int i,int j)->{ 
+						return i+j;
+						};
+		System.out.println(a.sum(20,30));
+	}
+}
+
+Interview Questions 
+===================
+
+Q) How can we achieve multiple inheritance in java?
+
+We can achieve multiple inheritance in java through interfaces but not with classes.
+
+interface Dog 
+{
+	void run();
+}
+interface Cat
+{
+	void sleep();
+}
+class Animal implements Dog,Cat
+{
+	public void run()
+	{
+		System.out.println("Dog Run");
+	}
+	public void sleep()
+	{
+		System.out.println("Cat sleep");
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Animal a = new Animal();
+		a.run();
+		a.sleep();
+	}
+}
+
+
+Q) Write a java program to compare two dates?
+
+import java.time.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		LocalDate date1 = LocalDate.now(); // 2025-09-17
+		
+		LocalDate date2 = LocalDate.of(2025,02,12); // 2025-02-12
+		
+		if(date1.compareTo(date2) > 0)
+			System.out.println("date1 is bigger");
+		else if(date1.compareTo(date2) < 0)
+			System.out.println("date2 is bigger");
+		else
+			System.out.println("Both are same");
+	}
+}
+
+
+default methods in interface
+============================
+Default methods in interface introduced in Java 8.
+
+Java provides facility to declare a method in interface and tagged with default keyword.
+
+Default methods are non-abstract methods.
+
+We can override default methods.
+
+syntax:
+------
+	default  returntype  method_name()
+	{
+		-
+		- //code to be execute 
+		-
+	}
+
+ex:
+---
+interface A 
+{
+	//abstract method 
+	public abstract void m1();
+	
+	//default method 
+	default void m2()
+	{
+		System.out.println("M2-Method");
+	}
+}
+class B implements A 
+{
+	@Override
+	public void m1()
+	{
+		System.out.println("M1-Method");
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		A a = new B();
+		a.m1();
+		a.m2();
+	}
+}
+
+ex:
+--
+interface A 
+{
+	//abstract method 
+	public abstract void m1();
+	
+	//default method 
+	default void m2()
+	{
+		System.out.println("M2-Method");
+	}
+}
+class B implements A 
+{
+	@Override
+	public void m1()
+	{
+		System.out.println("M1-Method");
+	}
+	@Override
+	public void m2()
+	{
+		System.out.println("Override-M2-Method");
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		A a = new B();
+		a.m1();
+		a.m2();
+	}
+}
+
+static methods in interface
+===========================
+Static methods in interfaces introduced in Java 8.
+
+Java provides facility to declare a method in interface and tagged with static keyword.
+
+Static methods are non-abstract methods.
+
+Static methods we can't override.
+
+ex:
+---
+interface A 
+{
+	//static method 
+	static void m1()
+	{
+		System.out.println("M1-Method");
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		A.m1();
+	}
+}
+
+Stream API 
+===========
+Stream API introduced in Java 8.
+
+It allows functional style programming and makes our code simple and readable.
+
+It is used to process the collection of objects.
+
+It is used to perform bulk operations on Collections.
+
+ex:
+---
+import java.util.*;
+import java.util.stream.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		List<Integer> list = List.of(6,1,9,2,4,7);
+		
+		List<Integer> newList = list.stream().map(i-> i + 10).collect(Collectors.toList());
+		
+		System.out.println(newList);
+	}
+}
+
+ex:
+---
+import java.util.*;
+import java.util.stream.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		List<Integer> list = List.of(6,1,9,2,4,7);
+		
+		List<Integer> newList = list.stream().sorted().collect(Collectors.toList());
+		
+		System.out.println(newList);
+	}
+}
+
+ex:
+---
+import java.util.*;
+import java.util.stream.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		List<Integer> list = List.of(6,1,9,2,4,7);
+		
+		List<Integer> newList = list.stream().sorted(Comparator.reverseOrder()).collect(Collectors.toList());
+		
+		System.out.println(newList);
+	}
+}
+
+ex:
+---
+import java.util.*;
+import java.util.stream.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		List<Integer> list = List.of(6,1,9,2,4,7);
+		
+		long min = list.stream().min((i1,i2)->i1.compareTo(i2)).get();
+		
+		System.out.println(min);
+	}
+}
+
+ex:
+---
+import java.util.*;
+import java.util.stream.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		List<Integer> list = List.of(6,1,9,2,4,7);
+		
+		long max = list.stream().max((i1,i2)->i1.compareTo(i2)).get();
+		
+		System.out.println(max);
+	}
+}
+
+ex:
+---
+import java.util.*;
+import java.util.stream.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		List<Integer> list = List.of(6,1,9,2,4,7,6,1,9,9);
+		
+		List<Integer> newList = list.stream().distinct().collect(Collectors.toList());
+		
+		System.out.println(newList);
+	}
+}
+
+ex:
+---
+import java.util.*;
+import java.util.stream.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		List<Integer> list = List.of(6,1,9,2,4,7);
+		
+		List<Integer> newList = list.stream().filter(i-> i%2==0).collect(Collectors.toList());
+		
+		System.out.println(newList);
+	}
+}
+
+forEach() Method
+===============
+A forEach() method introduced in Java 8.
+
+It is used to iterate the objects from Collections.
+
+ex:
+---
+import java.util.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		List<Integer> list = List.of(6,1,9,2,4,7);
+		
+		list.forEach(e -> System.out.print(e +" "));
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Set<Integer> set = Set.of(6,1,9,2,4,7);
+		
+		set.forEach(e -> System.out.print(e +" "));
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Map<Integer,String> map = Map.of(1,"one",2,"two",3,"three");
+		
+		map.forEach((key,value) -> System.out.println(key+"="+value));
+	}
+}
+
+Method Reference(::)
+====================
+Method reference introduced in Java 8.
+
+It is a special type of lamda expression.
+
+It is a concise way to call existing methods with the name.
+
+ex:
+---
+import java.util.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		List<Integer> list = List.of(6,1,9,2,4);
+		
+		list.forEach(System.out::println);
+	}
+}
+
+ex:
+---
+import java.util.*;
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Map<Integer,String> map = Map.of(1,"one",2,"two",3,"three");
+		map.forEach(Test::entry);
+	}
+	public static void entry(Integer key,String value)
+	{
+		System.out.println(key+"="+value);
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

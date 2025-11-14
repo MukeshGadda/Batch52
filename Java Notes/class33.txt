@@ -1,0 +1,298 @@
+OOPS 
+====
+OOPS stands for Object Oriented Programming System/Structure.
+
+OOPS introduced to deal with real world entities using programming language. 
+
+A language is said to be object oriented if it supports following features.
+ex:
+	class 
+	object
+	Abstraction 
+	Encapsulation 
+	Inheritance 
+	Polymorphism 
+
+A language which provides very good environment to represent our data in the form of objects is called object oriented programming language.
+
+
+class 
+=======
+A class is a blue print of an object.
+ex:
+	Design (Building)
+
+A class is a logical entity.
+
+A class is a collection of objects.
+
+A class will accept following modifiers.
+ex:
+	default 
+	public 
+	final 
+	abstract 
+
+We can declare a class as follow.
+
+syntax:
+-------
+	optional 
+	|
+	Modifier class  class_Name <extends> Parent_ClassName
+			  <implements>  Interface_Name
+	{
+		-
+		-
+		-
+	}
+
+
+
+Q) What is the difference between default class and public class?
+
+default class					public class
+--------------					-------------
+To declare default class we should not use 	To declare public class we should use public  
+any keyword.					keyword.
+ex:						ex:
+	class A 					public class A 
+	{						{
+	
+	}						}
+
+If we declare any class as default then we can	If we declare any class as public then we can
+access that class within the package.		access that class within the package and 
+						outside the package.
+
+
+
+
+Q) What is the difference between final class and abstract class?
+
+final class					abstract class
+----------					--------------
+To declare final class we should use final	To declare abstract class we should use 
+keyword.					abstract keyword.
+ex:						ex:
+	final class A 					abstract class A 
+	{						{
+
+	}						}
+
+Child creation is not possible.			Child creation is possible.
+
+Object creation is possible.			Object creation is not possible.
+
+
+
+object 
+=======
+It is a outcome of a blue print.
+
+It is a instance of a class. Here instance means allocating memory for our data members.
+
+It is a physical entity.
+
+It is a collection of properties and behaviours.
+
+ex:
+		Dog
+		|
+	|----------------|
+properties 		behaviours 
+
+> Name 			> Eating 
+> Color 		> Barking 
+> Breed 		> Sleeping 
+> Height 		and etc.
+> Weight 
+> Age 
+and etc.
+
+It is possible to create multiple objects in a single class.
+
+We can declare an object as follow.
+
+syntax:
+------
+	class_name  reference_variable = new  constructor();
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Test t1=new Test();
+		Test t2=new Test();
+		Test t3=new Test();
+		
+		System.out.println(t1.hashCode());
+		System.out.println(t2.hashCode());
+		System.out.println(t3.hashCode());
+		
+		
+		System.out.println(t1); // Test@Hexavalue
+		System.out.println(t2.toString());
+		System.out.println(t3.toString()); 
+	}
+}
+
+Q) What is the difference between class and object?
+
+class						object
+------						-------
+To declare a class we will use class keyword.	To declare an object we will use new keyword.
+
+It is a blue print of an object.		It is a outcome of a blue print.
+ex:						ex:
+	Building Design					Building
+
+It is logical entity.				It is phsycial entity.
+
+It is a collection of objects.			It is a collection properties and behaviours.
+
+It can't be modified.				It can be modified.
+
+It can't be redeclared.				It can be redeclared.
+
+
+
+
+Hashcode in Java
+================
+For every object JVM will create a unique identification number i.e hash code. 
+
+To read hash code of an object we need to use hashCode() method of Object class.
+
+ex:
+	public native int hashCode();
+
+Diagram: class33.1
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Test t=new Test();
+		System.out.println(t.hashCode());//2060468723
+	}
+}
+
+toString() Method 
+=================
+A toString() method present in Object class.
+
+Whenever we are trying to display any object reference directly or indirectly toString() method will be executed.
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int[] arr = new int[4];
+		System.out.println(arr); // [I@7ad041f3
+		
+		
+	}
+}
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int[] arr = new int[4];
+		System.out.println(arr.toString()); // [I@7ad041f3
+		
+		Test t = new Test();
+		System.out.println(t.toString()); // Test@251a69d7
+		
+		
+	}
+}
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Test t = new Test();
+		System.out.println(t); 
+		System.out.println(t.toString()); 
+	}
+	
+	@Override
+	public  String  toString()
+	{
+		return "Hello World";
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

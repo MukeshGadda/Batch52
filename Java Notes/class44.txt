@@ -1,0 +1,549 @@
+StringTokenizer
+===============
+StringTokenizer is a class which is present in java.util package.
+
+It is used to tokenize the string irrespective of regular expression.
+
+We can create StringTokenizer object as follow.
+ex:
+	StringTokenizer st = new StringTokenizer(String s,Regular regex);
+
+StringTokenizer class contains following five methods.
+ex:
+	public boolean hasMoreTokens()
+	public String nextToken()
+	public boolean hasMoreElements()
+	public Object nextElement()
+	public int countTokens()
+
+ex:
+---
+import java.util.StringTokenizer;
+class Test 
+{
+	public static void main(String[] args) 
+	{
+		StringTokenizer st = new StringTokenizer("this is java class"," ");
+		
+		System.out.println(st.countTokens());
+	}
+}
+
+ex:
+--
+import java.util.StringTokenizer;
+class Test 
+{
+	public static void main(String[] args) 
+	{
+		StringTokenizer st = new StringTokenizer("this is java class"," ");
+		
+		while(st.hasMoreTokens())
+		{
+			String s = st.nextToken();
+			System.out.println(s); 
+		}
+	}
+}
+
+ex:
+---
+import java.util.StringTokenizer;
+class Test 
+{
+	public static void main(String[] args) 
+	{
+		StringTokenizer st = new StringTokenizer("this is java class"," ");
+		
+		while(st.hasMoreElements())
+		{
+			String s = (String)st.nextElement();
+			System.out.println(s); 
+		}
+	}
+}
+
+ex:
+----
+import java.util.StringTokenizer;
+class Test 
+{
+	public static void main(String[] args) 
+	{
+		StringTokenizer st = new StringTokenizer("9,99,999",",");
+		
+		while(st.hasMoreElements())
+		{
+			String s = (String)st.nextElement();
+			System.out.println(s); 
+		}
+	}
+}
+
+Random 
+=======
+Random class present in java.util package.
+
+It is used to generate random pseudo numbers.
+
+ex:
+---
+import java.util.Random;
+class Test 
+{
+	public static void main(String[] args) 
+	{
+		Random r = new Random();
+		int n = r.nextInt();
+		System.out.println(n); 
+	}
+}
+
+ex:
+---
+import java.util.Random;
+class Test 
+{
+	public static void main(String[] args) 
+	{
+		Random r = new Random();
+		int n = r.nextInt(100);
+		System.out.println(n); 
+	}
+}
+
+ex:
+--
+import java.util.Random;
+class Test 
+{
+	public static void main(String[] args) 
+	{
+		Random r = new Random();
+		int n = r.nextInt(10,50);
+		System.out.println(n); 
+	}
+}
+
+
+
+Exception Handling 
+==================
+
+Exception 
+---------
+	Exception is a problem for which we can provide solution programmatically.
+	Exception will occur due to syntax errors.
+	ex:
+		ArithmeticException 
+		IllegalArgumentException 
+		FileNotFoundException 
+Error 
+------
+	Error is a problem for which we can't provide solution programmatically.
+	Error will occur due to lack of system resources.
+	ex:
+		OutOfMemoryError 
+		StackOverFlowError 
+		LinkageError 
+
+As a part of java application development it is a responsibility of a programmer to provide smooth termination for every java program.
+
+We have two types of terminations.
+
+1) Smooth termination / Graceful termination 
+--------------------------------------
+During the problem execution suppose if we are not getting any interruption in the middle of the program such type of termination is called smooth termination.
+ex:
+class Test 
+{
+	public static void main(String[] args) 
+	{
+		System.out.println("Hello World");
+	}
+}
+
+2) Abnormal termination 
+-----------------------
+During the program execution suppose if we are getting any interruption in the middle of the program such type of termination is called abnormal termination.
+ex:
+class Test 
+{
+	public static void main(String[] args) 
+	{
+		System.out.println(10/0); // R.E ArithmeticException
+	}
+}
+
+If any exception raised in our program we must and should handle that exception otherwise our program will terminates abnormally.
+
+Here exception will display name of the exception, description of the exception and line number of the exception.
+
+Exception 
+=========
+It is a unwanted, expected event which disturbs normal flow of a program.
+
+Exceptions always raise at runtime so they are also known as runtime events.
+
+The main objective of exception handling is to provide graceful termination.
+
+In java, exceptions are divided into two types.
+
+1) Predefined exceptions 
+
+2) Userdefined exceptions 
+
+1) Predefined exceptions
+-----------------------
+Built-In exceptions are called predefined exceptions.
+
+It is classified into two types.
+
+Diagram: class44.1
+
+i) Checked exceptions 
+----------------------
+Exceptions which are checked by the compiler at the time of compilation is called checked exceptions.
+ex:
+	EOFException 
+	InterruptException 
+	FileNotFoundException 
+
+ii) Unchecked exceptions 
+------------------------
+Exceptions which are checked by the JVM at the time of runtime is called unchecked exceptions.
+ex:
+	ArithmeticException
+	ClassCastException 
+	IllegalArgumentException 	
+
+If any checked exception raised in our program we must and should handle that exception by using try and catch block.
+
+
+try block 
+---------
+It is a block which contains risky code.
+
+If any exception raised in try block then it won't be executed.
+
+It always associate with catch block and finally block.
+
+It is used to throw the exception to catch block.
+
+
+
+catch block 
+-----------
+It is a block which contains error handling code.
+
+It always associate with try block.
+
+It is used to catch the exception which is thrown by try block.
+
+If there is no exception in try block then catch block won't be executed.
+
+It takes exception name as a parameter and that name must match with exception class name.
+
+syntax:
+------
+	try
+	{
+		-
+		- // Risky Code 
+		-
+	}
+	catch(ArithmeticException ae)
+	{
+		-
+		- // Error Handling Code 
+		-	
+	}
+
+ex:
+---
+class Test 
+{
+	public static void main(String[] args) 
+	{
+		try
+		{
+			System.out.println("try-block");
+		}
+		catch (Exception e)
+		{
+			System.out.println("catch-block");
+		}
+	}
+}
+o/p:
+	try-block 
+
+ex:
+---
+class Test 
+{
+	public static void main(String[] args) 
+	{
+		try
+		{
+			System.out.println(10/0);
+		}
+		catch (ArithmeticException ae)
+		{
+			System.out.println("catch-block");
+		}
+	}
+}
+o/p:
+	catch-block 
+
+ex:
+---
+class Test 
+{
+	public static void main(String[] args) 
+	{
+		try
+		{
+			System.out.println("stmt1");
+			System.out.println(10/0);
+			System.out.println("stmt2");
+		}
+		catch (ArithmeticException ae)
+		{
+			System.out.println("catch-block");
+		}
+	}
+}
+o/p:
+	stmt1
+	catch-block 
+
+Various ways to display the exception details
+----------------------------------------------
+Throwable class defines following methods to display exception details.
+
+1) printStackTrace()
+--------------------
+It is used to display name of the exception, description of the exception and line number of the exception.
+
+2) toString()
+--------------
+It is used to display name of the exception and description of the exception.
+
+3) getMessage() 
+----------------
+It is used to display description of the exception.
+
+ex:
+---
+class Test 
+{
+	public static void main(String[] args) 
+	{
+		try
+		{
+			System.out.println(10/0);
+		}
+		catch (ArithmeticException ae)
+		{
+			ae.printStackTrace();
+			
+			System.out.println("==================");
+			
+			System.out.println(ae.toString());
+			
+			System.out.println("==================");
+			
+			System.out.println(ae.getMessage());
+		}
+	}
+}
+
+Note:
+-----
+It is possible to handle multiple exceptions using single catch block.
+
+ex:
+---
+class Test 
+{
+	public static void main(String[] args) 
+	{
+		try
+		{
+			//System.out.println(10/0);
+			
+			/*
+			int[] arr=null;
+			System.out.println(arr[0]);
+			*/
+			
+			Thread.currentThread().setPriority(11);
+			
+		}
+		catch (ArithmeticException | NullPointerException | IllegalArgumentException e)
+		{
+			e.printStackTrace();
+		}
+	}
+}
+
+A try with multiple catch blocks 
+--------------------------------
+It is possible to declare a try  with multiple catch blocks.
+
+If we declare a try block with multiple catch blocks then order of catch block is very important. It should be from child to parent but not from parent to child.
+
+ex:
+---
+class Test 
+{
+	public static void main(String[] args) 
+	{
+		try
+		{
+			//System.out.println(10/0);
+			
+			Thread.currentThread().setPriority(11);
+		}
+		catch (ArithmeticException ae)
+		{
+			ae.printStackTrace();
+			System.out.println("From AE");
+		}
+		catch(RuntimeException re)
+		{
+			re.printStackTrace();
+			System.out.println("From RE");
+		}
+		catch(Exception e)
+		{
+			e.printStackTrace();
+			System.out.println("From E");
+		}
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

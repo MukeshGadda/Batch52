@@ -1,0 +1,445 @@
+Q) Write a java program to display the string in a given format?
+
+input:
+	A1B2C3D4
+
+output:
+	ABBCCCDDDD
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str="A1B2C3D4";
+		
+		for(int i=0;i<str.length();i++)
+		{
+			if(Character.isAlphabetic(str.charAt(i)))
+			{
+				System.out.print(str.charAt(i));
+			}
+			else
+			{
+				int n = Character.getNumericValue(str.charAt(i));
+				for(int k=1;k<n;k++)
+				{
+					System.out.print(str.charAt(i-1));
+				}
+			}
+		}
+	}
+}
+
+
+Q) Write a java program to display the string in a given format?
+
+input:
+	ABBCCCDDDD
+
+output:
+	A1B2C3D4
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str="ABBCCCDDDD";
+		
+		String result="";
+		int cnt=1;
+		
+		for(int i=0;i<str.length();i++)
+		{
+			if(i<str.length()-1 && str.charAt(i) == str.charAt(i+1))
+			{
+				cnt++;
+			}
+			else
+			{
+				result = result+str.charAt(i)+cnt;
+				cnt=1;
+			}
+		}
+		System.out.println(result);
+	}
+}
+
+Q) Write a java program to check given string is Anagram or not?
+
+input:
+	silent 
+	listen 
+
+output:
+	It is a Anagram string 
+
+ex:
+---
+import java.util.Arrays;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str1="silent"; 
+		String str2="listen";
+		
+		char[] ch1 = str1.toCharArray();
+		char[] ch2 = str2.toCharArray();
+		
+		Arrays.sort(ch1); // e i l n s t 
+		Arrays.sort(ch2); // e i l n s t 
+		
+		if(ch1.length != ch2.length)
+		{
+			System.out.println("It is not a Anagram string");
+			System.exit(0);
+		}
+		else
+		{
+			boolean flag=true;
+			for(int i=0;i<ch1.length && i<ch2.length;i++)
+			{
+				if(ch1[i] != ch2[i])
+				{
+					flag=false;
+					break;
+				}
+			}
+			if(flag)
+				System.out.println("It is a Anagram string");
+			else
+				System.out.println("It is not a Anagram string");
+		}
+
+	}
+}
+
+Q) Write a java program to display permitution of a given string?
+
+input:
+	ABC 
+
+output:
+	ABC
+	ACB 
+	BAC 
+	BCA 
+	CBA 
+	CAB 
+
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str="ABC";	
+		isPermutation(str.toCharArray(),0);
+	}
+	public static void isPermutation(char[] carr,int fi)
+	{
+		if(fi == carr.length-1)
+		{
+			System.out.println(carr);
+			return;
+		}
+		
+		for(int i=fi;i<carr.length;i++)
+		{
+			swap(carr,fi,i);
+			isPermutation(carr,fi+1);
+			swap(carr,fi,i);
+		}
+	}
+	public static void swap(char[] carr,int fi,int i)
+	{
+		char temp = carr[fi];
+		carr[fi]=carr[i];
+		carr[i]=temp;
+	}
+}
+
+StringBuffer 
+============
+If our content change frequently then it is not recommanded to use String because for every change a new object will be created.
+
+To overcome this limitation Sun Micro System introduced StringBuffer.
+
+In StringBuffer all the required changes will be done in a same object.
+
+constructor 
+-----------
+
+1) StringBuffer sb = new StringBuffer();
+----------------------------------------
+It creates empty StringBuffer object with default initial capacity of 16.
+
+If capacity reaches to maximum capacity then new capacity will be created with below formulea.
+
+ex:
+	new_capacity = current_capacity+1*2;
+
+program:
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		StringBuffer sb = new StringBuffer();
+		System.out.println(sb.capacity()); // 16 
+		
+		sb.append("abcdefghijklmnop");
+		System.out.println(sb.capacity()); // 16
+		
+		sb.append("qr");
+		System.out.println(sb.capacity()); // 16+1*2 = 34
+	}
+}
+
+
+2) StringBuffer sb = new StringBuffer(initialCapacity);
+--------------------------------------------------------
+It creates StringBuffer object with given initial capacity.
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		StringBuffer sb = new StringBuffer(19);
+		System.out.println(sb.capacity()); // 19
+	
+	}
+}
+
+3) StringBuffer sb = new StringBuffer(String s);
+------------------------------------------------
+It creates StringBuffer object equivalent to String.
+
+Here capacity will be created with below formulea.
+
+ex:
+	capacity = s.length()+16;
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		StringBuffer sb = new StringBuffer("ihub");
+		System.out.println(sb.capacity()); // 4+16=20
+	}
+}
+
+
+Q) Write a java program to display reverse of a string?
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str="ihub";
+		
+		StringBuffer sb = new StringBuffer(str);
+		
+		String rev = sb.reverse().toString();
+		
+		System.out.println(rev);
+	
+	}
+}
+
+Q) Write a java program to check given string is palindrome or not?
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str="racar";
+		
+		StringBuffer sb = new StringBuffer(str);
+		
+		String rev = sb.reverse().toString();
+		
+		if(str.equals(rev))
+			System.out.println("It is a palindrome string");
+		else
+			System.out.println("It is not a palindrome string");
+	
+	}
+}
+
+Q) Write a java program to multiply two arrays?
+
+input:
+	3 7 1 
+	2 4 
+output:
+	8904(371*24)
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int[] arr1 = {3,7,1}; 
+		int[] arr2 = {2,4};
+		
+		int a = Integer.parseInt(arrayToString(arr1));
+		int b = Integer.parseInt(arrayToString(arr2));
+		System.out.println(a*b);
+	}
+	public static String arrayToString(int[] arr) // 2 4 
+	{
+		StringBuffer sb = new StringBuffer();
+		for(int i: arr)
+		{
+			sb.append(i);
+		}
+		return sb.toString();
+	}
+}
+
+Q) Write a java program to find out number of 2's ?
+
+input:
+	22
+
+output:
+	6 (2,12,20,21,22)
+
+ex:
+--
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int n = 22;
+		
+		StringBuffer sb = new StringBuffer();
+		
+		for(int i=1;i<=n;i++)
+		{
+			sb.append(i);
+		}
+		
+		int cnt=0;
+		for(int i=0;i<sb.length();i++)
+		{
+			if(sb.charAt(i)=='2')
+			{
+				cnt++;
+			}
+		}
+		System.out.println(cnt);
+	}
+}
+
+StringBuilder 
+-------------
+StringBuilder is exactly same as StringBuffer with following differences.
+
+StringBuffer					StringBuilder
+-------------					-------------
+Methods are synchronized.			Methods are not synchronized.
+
+At a time only one object is allowed 		At a time multiple threads are allowed
+to operate on StringBuffer object. Hence 	to operate on StringBuilder object. Hence
+StringBuffer is thread safe.			StringBuilder is not thread safe.
+
+Waiting time of a thread will increase		There is no waiting threads effectively 
+effectively performance is low.			performance is high.
+
+It is introduced in 1.0 version.		It is introduced in 1.5 version.
+
+
+Q) Write a java program to find out reverse of a given number?
+
+input:
+	123
+
+output:
+	321
+
+
+import java.util.Scanner;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Scanner sc = new Scanner(System.in);
+		System.out.println("Enter the number :");
+		int n = sc.nextInt(); //123 
+		
+		String str = Integer.toString(n);
+		
+		StringBuilder sb = new StringBuilder(str);
+		
+		String rev = sb.reverse().toString();
+		
+		n =Integer.parseInt(rev);
+		
+		System.out.println(n); 
+	}
+}
+
+
+
+
+
+	
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,386 @@
+Q) Jack purchased a new laptop for his office work. His son started learning how to frame words using letters.Jack wants to write a program to find out longest word created by his son.
+
+input:
+	ball   cat   apple  elephant 
+
+output:
+	elephant 
+
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str ="ball cat apple elephant";
+		
+		String[] sarr = str.split(" ");
+		
+		int len = sarr[0].length();
+		String word = "";
+		
+		for(String s : sarr)
+		{
+			if(s.length() > len)
+			{
+				len = s.length();
+				word = s;
+			}
+		}
+		System.out.println(word);
+	}
+}
+
+Q) Write a java program to find out duplicate and unique characters from given string?
+
+input:
+	sessissipi 
+
+output:
+	Duplicate characters :si 
+	Unique characters :   seip  
+
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str ="sessissipi";
+		
+		String duplicates="";
+		String unique="";
+		
+		for(int i=0;i<str.length();i++)
+		{
+			String current = Character.toString(str.charAt(i));
+			
+			if(unique.contains(current))
+			{
+				if(!duplicates.contains(current))
+				{
+					duplicates+=current;
+					continue;
+				}
+				else
+				{
+					continue;
+				}
+			}
+			unique+=current;
+		}
+		System.out.println("Duplicate characters :"+duplicates);
+		System.out.println("Unique characters :"+unique);
+	}
+}
+
+
+Q) Write a java program to display reverse of a sentence?
+
+input:
+	this is java class 
+
+output:
+	class  java is this 
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str ="this is java class";
+		
+		String[] sarr = str.split(" ");
+		
+		//reading reverse 
+		for(int i= sarr.length-1;i>=0;i--)
+		{
+			System.out.print(sarr[i]+" ");
+		}
+	
+	}
+}
+
+
+Q) Write a java program to display reverse of a word in a sentence?
+
+input:
+	this is java class 
+
+output:
+	siht si avaj ssalc 
+
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str ="this is java class";
+		
+		String[] sarr = str.split(" ");
+		
+		for(String s : sarr)
+		{
+			//reading reverse 
+			for(int i=s.length()-1;i>=0;i--)
+			{
+				System.out.print(s.charAt(i));
+			}
+			//space
+			System.out.print(" ");
+		}
+	}
+}
+
+
+Q) Write a java program to display the string starting with uppercase letter?
+
+input:
+	This is Java class For students 
+
+output:
+	This  Java  For 
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str ="This is Java class For students";
+		
+		String[] sarr = str.split(" ");
+		
+		for(String s : sarr)
+		{
+			if(s.charAt(0)>='A' && s.charAt(0)<='Z')
+			{
+				System.out.print(s+" ");
+			}
+		}
+	}
+}
+
+Q) Write a java program to display palindrome strings?
+
+input:
+	racar is madam for students 
+
+output:
+	racar madam 
+
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str ="racar is madam for students";
+		
+		String[] sarr = str.split(" ");
+		
+		for(String s : sarr)
+		{
+			//reverse logic
+			String rev="";
+			for(int i=s.length()-1;i>=0;i--)
+			{
+				rev+=s.charAt(i);
+			}
+			if(s.equals(rev))
+				System.out.print(s+" ");
+		}		
+	}
+}
+
+
+
+Q) Write a java program to find out most repeating character in a given string?
+
+input:
+	ihubtalentinstitute
+
+output:
+	t is repeating for 5 times
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str ="ihubtalentinstitute";
+		
+		char character=0;
+		int maxCount=0;
+		
+		for(int i=0;i<str.length();i++)
+		{
+			int cnt = 0;
+			
+			for(int j=0;j<str.length();j++)
+			{
+				if(str.charAt(i) == str.charAt(j))
+				{
+					cnt++;		
+				}
+			}
+			if(cnt>maxCount)
+			{
+				maxCount = cnt;
+				character = str.charAt(i);
+			}
+		}
+		System.out.println(character+" repeating for "+maxCount+" times");	
+	}
+}
+
+Q) Write a java program to convert uppercase letters to lowercase and vice versa?
+
+input:
+	IhuBtALenT
+output:
+	iHUbTalENt
+
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str ="IhuBtALenT";
+		
+		char[] carr = str.toCharArray();
+		
+		for(int i=0;i<carr.length;i++)
+		{
+			if(carr[i]>='A' && carr[i]<='Z')
+			{
+				carr[i]=(char)(carr[i]+32);
+			}
+			else if(carr[i]>='a' && carr[i]<='z')
+			{
+				carr[i]=(char)(carr[i]-32);
+			}
+		}
+		
+		//make empty string 
+		str="";
+		for(char ch : carr)
+		{
+			str+=ch;
+		}
+		System.out.println(str);
+	}
+}
+
+Q) Write a java program to encode the string?
+
+input:
+	1106
+output:
+	AAJF
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str ="1106";
+		
+		for(int i=0;i<str.length();i++)
+		{
+			int n = Character.getNumericValue(str.charAt(i));
+			
+			if(n>0)
+			{
+				System.out.print((char)('A'+n-1)); 
+			}
+			else
+			{
+				int k = Integer.parseInt(str.substring(i-1,i+1));
+				System.out.print((char)('A'+k-1));
+			}
+		}
+	}
+}
+
+
+Q) Write a java program to decode the string?
+
+input:
+	AAJF
+output:
+	1106
+
+ex:
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str ="AAJF";
+		
+		for(int i=0;i<str.length();i++)
+		{
+			char ch = str.charAt(i);
+			
+			int n = ch - 'A' + 1;
+			
+			if(String.valueOf(n).contains("0"))
+			{
+				System.out.print(n%10);
+			}
+			else
+			{
+				System.out.print(n);
+			}
+		}
+	}
+}
+
+Assignment 
+==========
+Q) Write a java program to display the string in a given format?
+
+input:
+	ABBCCCDDDD
+output:
+	A1B2C3D4
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

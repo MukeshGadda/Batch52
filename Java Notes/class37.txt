@@ -1,0 +1,679 @@
+Constructor
+============
+It is a special method which is used to initialized an object.
+
+Having same name as class name is called constructor.
+
+It is called when memory is allocated for an object.
+
+It does not allow return type.
+
+It accept following modifiers.
+ex:
+	default 
+	public
+	private 
+	protected 
+
+In java, constructor is divided into two types.
+
+1) Userdefined constructor 
+
+2) Default constructor 
+
+
+1) Userdefined constructor 
+--------------------------
+If a constructor created by the user based on the application requirement is called user defined constructor.
+
+It is classified into two types.
+
+i) Zero-Argument constructor 
+
+ii) Parameterized constructor 
+
+i) Zero-Argument constructor
+-----------------------------
+Suppose if we are not passing any argument to user defined constructor then that constructor is called zero-argument constructor.
+
+ex:
+---
+class Test  
+{
+	Test()
+	{
+		System.out.println("constructor");
+	}
+	
+	public static void main(String[] args) 
+	{
+		System.out.println("main-method");
+	}
+}
+o/p:
+	main-method 
+
+ex:2
+----
+class Test  
+{
+	public Test()
+	{
+		System.out.println("constructor");
+	}
+	
+	public static void main(String[] args) 
+	{
+		Test t = new Test();
+		System.out.println("main-method");
+	}
+}
+o/p:
+	constructor 
+	main-method 
+
+
+ex:3
+-----
+class Test  
+{
+	private Test()
+	{
+		System.out.println("constructor");
+	}
+	
+	public static void main(String[] args) 
+	{
+		Test t1 = new Test();
+		System.out.println("main-method");
+		Test t2 = new Test();
+	}
+}
+
+ex:4
+----
+class Test  
+{
+	protected Test()
+	{
+		System.out.println("constructor");
+	}
+	
+	public static void main(String[] args) 
+	{
+		Test t1 = new Test();
+		System.out.println("main-method");
+		Test t2 = new Test();
+	}
+}
+
+ii) Parameterized constructor
+-----------------------------
+Suppose if we passing at least one argument to user defined constructor then that constructor is called parameterized constructor.
+
+ex:
+---
+class Employee 
+{
+	//current class variables 
+	private int empId;
+	private String empName;
+	private double empSal;
+	
+	Employee(int empId,String empName,double empSal)
+	{
+		this.empId=empId;
+		this.empName=empName;
+		this.empSal=empSal;
+	}
+	public void getEmployeeDetails()
+	{
+		System.out.println("Employee Id :"+empId);
+		System.out.println("Employee Name :"+empName);
+		System.out.println("Employee Salary :"+empSal);
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Employee e = new Employee(101,"Alan",1000d);
+		e.getEmployeeDetails();
+	}
+}
+
+
+2) Default constructor
+----------------------
+It is a compiler generated constructor for every java program where we are not defining atleast zero argument constructor.
+
+To see the default constructor we need to use below command.
+
+ex:
+	javac    Test.java
+	
+	javap  -c  Test 
+
+Diagram: class37.1
+
+Q) What is constructor overloading ?
+
+Having same constructor name with different parameters or signatures in a single class is called constructor overloading.
+
+ex:
+---
+class A 
+{
+	A()
+	{
+		System.out.println("0-arg const");
+	}
+	A(int i)
+	{
+		System.out.println("int-arg const");
+	}
+	A(double j)
+	{
+		System.out.println("double-arg const");
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		A a1 = new A();	
+		A a2 = new A(10);
+		A a3 = new A(10.5d);
+	}
+}
+
+
+
+this keyword 
+=============
+It is a java keyword which is used to refer current class object reference.
+
+We can utilize this keyword in following ways.
+
+1) To refer current class variables 
+
+2) To refer current class methods 
+
+3) To refer current class constructors 
+
+
+
+1) To refer current class variables
+------------------------------------
+class A 
+{
+	//current class variables 
+	int i=10;
+	int j=20;
+	A(int i,int j)
+	{
+		System.out.println(i+" "+j); // 100  200
+		System.out.println(this.i+" "+this.j);// 10  20
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		A a = new A(100,200);
+	}
+}
+
+2) To refer current class methods
+---------------------------------
+class A 
+{
+	public void m1()
+	{
+		System.out.println("M1-Method");
+		this.m2();
+	}
+	public void m2()
+	{
+		System.out.println("M2-Method");
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		A a = new A();
+		a.m1();
+	}
+}
+
+3) To refer current class constructors
+----------------------------------------
+class A 
+{
+	A()
+	{
+		System.out.println("0-arg const");
+	}
+	A(int i)
+	{
+		this();
+		System.out.println("int-arg const");
+	}
+	A(double d)
+	{
+		this(10);
+		System.out.println("double-arg const");
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		A a = new A(10.4d);
+	}
+}
+
+
+super keyword 
+=============
+It is a java keyword which is used to refer super class object reference.
+
+We can utilize super keyword in following ways.
+
+1) To refer super class variables
+
+2) To refer super class methods 
+
+3) To refer super class constructors 
+
+
+1) To refer super class variables
+---------------------------------
+class A 
+{
+	int i=10;
+	int j=20;
+}
+class B extends A 
+{
+	int i=100;
+	int j=200;
+	
+	B(int i,int j)
+	{
+		System.out.println(i+" "+j); // 1000  2000
+		System.out.println(this.i+" "+this.j); // 100 200
+		System.out.println(super.i+" "+super.j);// 10  20
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		B b = new B(1000,2000);
+	}
+}
+
+
+2) To refer super class methods 
+-------------------------------
+class A 
+{
+	public void m1()
+	{
+		System.out.println("M1-Method");
+	}
+}
+class B extends A 
+{
+	public void m2()
+	{
+		super.m1();
+		System.out.println("M2-Method");
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		B b = new B();
+		b.m2();
+	}
+}
+
+
+3) To refer super class constructors 
+------------------------------------
+class A 
+{
+	A()
+	{
+		System.out.println("A-const");
+	}
+}
+class B extends A 
+{
+	B()
+	{
+		//super();
+		System.out.println("B-const");
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		B b = new B();
+	}
+}
+
+Interfaces
+==========
+Interface is a blue print of a class and it is a collection of abstract methods, default methods and static methods.
+
+Abtract methods are incomplete methods because they end with semicolon and do not have any body.
+ex:
+	public abstract void m1();
+
+It is not possible to create object for interfaces.
+
+To write the implementation for abstract methods we will use implementation class.
+
+It is possible to create object for implementation class because it contains method with body.
+
+By default every abstract method is a public and abstract.
+ex:
+	void m1();
+
+Interface contains only constants i.e public static final.
+
+syntax:
+------
+	interface  <interface_name>
+	{
+		-
+		- // abstract methods 
+		- // default methods 
+		- // static methods 
+		- // constants 
+	}
+
+If we know service requirement specification then we need to use interface.
+
+Diagram: class37.2
+
+ex:1
+-----
+interface A 
+{
+	public abstract void sum();
+}
+class B implements A 
+{
+	@Override
+	public void sum()
+	{
+		int a=10,b=20;
+		System.out.println(a+b);
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		A a = new B();	
+		a.sum();
+	}
+}
+
+
+ex:2
+----
+interface A 
+{
+	public abstract void sum();
+}
+
+class Test 
+{
+	public static void main(String[] args)
+	{
+		//Anonymous inner class
+		A a = new A()
+		{
+			public void sum()
+			{
+				System.out.println("From Sum Method");
+			}
+		};
+		a.sum();
+	}
+}
+
+If interface contains four methdos then we must and should override all methods otherwiser we will get compile time error.
+
+ex:
+--
+interface A 
+{
+	public abstract void show();
+	public void view();
+	abstract void see();
+	void display();
+}
+class B implements A 
+{
+	@Override
+	public void show()
+	{
+		System.out.println("show-method");
+	}
+	@Override
+	public void view()
+	{
+		System.out.println("view-method");
+	}
+	@Override
+	public void see()
+	{
+		System.out.println("see-method");
+	}
+	@Override
+	public void display()
+	{
+		System.out.println("display-method");
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		A a = new B();
+		a.show();
+		a.view();
+		a.see();
+		a.display();
+	}
+}
+
+A class can't extends more then one class. 
+But interface can extends more then one interface.
+
+ex:
+---
+interface A 
+{
+	void m1();
+}
+interface B
+{
+	void m2();
+}
+interface C extends A,B
+{
+	void m3();
+}
+class D implements C 
+{
+	@Override
+	public void m1()
+	{
+		System.out.println("M1-Method");
+	}
+	@Override
+	public void m2()
+	{
+		System.out.println("M2-Method");
+	}
+	@Override
+	public void m3()
+	{
+		System.out.println("M3-Method");
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		C c = new D();
+		c.m1();
+		c.m2();
+		c.m3();
+	}
+}
+
+A class can implements more then one interface.
+
+ex:
+---
+interface Father 
+{
+	float HT=6.2f;
+	void height();
+}
+interface Mother 
+{
+	float HT=5.8f;
+	void height();
+}
+class Child implements Father,Mother 
+{
+	@Override 
+	public void height()
+	{
+		float height = (Father.HT+Mother.HT)/2;
+		System.out.println("Child Height :"+height);
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		Child c = new Child();
+		c.height();
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,744 @@
+Operators 
+=========
+Operator is a symbol which is used to perform some operations on operands.
+ex:
+	c = a + b;
+
+	Here a,b and c are operands.
+	Here + and = are operators.
+
+We have following list of operators in java.
+
+1) Assignment operators
+
+2) Ternary/Conditional operators 
+
+3) Logical operators 
+
+4) Bitwise operators 
+
+5) Arithmetic operators 
+
+6) Relational operators 
+
+7) Shift operators 
+
+8) Unary operators 
+
+1) Assignment operators
+------------------------
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int i=10;
+		
+		i=20;
+		
+		i=30;
+		
+		System.out.println(i); // 30
+	}
+}
+Note:
+----
+	Reinitialization is possible in java.
+
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		final int i=10;
+		
+		i=20;
+		
+		i=30;
+		
+		System.out.println(i); // C.T.E 
+	}
+}
+Note:
+----
+	We can't modify final variable 
+
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int i=1,2,3,4,5;
+		
+		System.out.println(i); // C.T.E 
+	}
+}
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int i=10;
+		
+		i+=5; // i = i + 5
+		
+		System.out.println(i); //  15
+	}
+}
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int i=10;
+		
+		i-=15; // i = i - 15 
+		
+		System.out.println(i); //  -5
+	}
+}
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int i=10;
+		
+		i*=5; // i = i * 5 
+		
+		System.out.println(i); //  50
+	}
+}
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int i=10;
+		
+		i/=2;  //i = i / 2;
+		
+		System.out.println(i); //  5
+	}
+}
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int i=10;
+		
+		i%=3;  
+		
+		System.out.println(i); //  1
+	}
+}
+
+2) Ternary/Conditional operators
+--------------------------------
+syntax:
+-------
+	(condition)?value1:value2;
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str = (true)?"Hi":"Bye";
+		System.out.println(str); // Hi
+	}
+}
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		String str = (false)?"Hi":"Bye";
+		System.out.println(str); // Bye
+	}
+}
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		char ch = (5>20)?'T':'F';
+		System.out.println(ch); // F 
+	}
+}
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int i = (5>2)?1:0;
+		System.out.println(i); // 1
+	}
+}
+
+Q) Write a java program to find out greatest of two numbers?
+
+import java.util.Scanner;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Scanner sc = new Scanner(System.in);
+		
+		System.out.println("Enter the first number :");
+		int a = sc.nextInt();//10
+		
+		System.out.println("Enter the second number :");
+		int b = sc.nextInt();//20
+		
+		//logic 
+		int max = (a>b)?a:b;
+		
+		System.out.println(max+" is greatest");
+	}
+}
+
+Q) Write a java program to find out greatest of three numbers?
+
+import java.util.Scanner;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Scanner sc = new Scanner(System.in);
+		
+		System.out.println("Enter the first number :");
+		int a = sc.nextInt();//10
+		
+		System.out.println("Enter the second number :");
+		int b = sc.nextInt();//20
+		
+		System.out.println("Enter the third number :");
+		int c = sc.nextInt();//5
+		
+		//logic 
+		int max = (a>b)?((a>c)?a:c):((b>c)?b:c);
+		
+		System.out.println(max+" is greatest");
+	}
+}
+
+3) Logical operators 
+--------------------
+
+Logical AND operator (&&)
+-------------------------
+Logical AND operator deals with boolean values either true or false.
+
+truth table 
+-----------
+T	T	= T
+T	F	= F
+F	T	= F 
+F	F	= F
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		System.out.println(true && true); // true 
+		System.out.println(true && false); // false 
+		System.out.println(false && true); // false 
+		System.out.println(false && false); // false 
+	}
+}
+
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		boolean b = (5>2) && (6<1);
+		
+		System.out.println(b); // false 
+	}
+}
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		boolean b = (5>2) && (6<10);
+		
+		System.out.println(b); // true 
+	}
+}
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		boolean b = (5>20) && (6<1);
+		
+		System.out.println(b); // false 
+	}
+}
+
+
+
+Logical OR operator (||)
+------------------------
+Logical OR operator deals with boolean values either true or false.
+
+Truth table 
+----------
+T	T	= T 
+T	F	= T
+F	T	= T
+F	F	= F 
+
+ex:
+--
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		boolean b = (5>20) || (6<1);
+		
+		System.out.println(b); // false
+	}
+}
+
+ex:
+----
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		boolean b = (5>2) || (6<1);
+		
+		System.out.println(b); // true 
+	}
+}
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		boolean b = (5>2) && (6<1) || (8>2);
+		
+		System.out.println(b); // true 
+	}
+}
+
+
+
+
+Logical Not operator (!)
+------------------------
+Logical Not operator deals with boolean values either true or false.
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		boolean b = !(5>2);
+		
+		System.out.println(b); // false 
+	}
+}
+
+ex:
+--
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		boolean b = !(5>20);
+		
+		System.out.println(b); // true 
+	}
+}
+
+How to convert decimal number to binary number
+----------------------------------------------
+	10 - decimal number 
+	1010 - binary number 
+
+ex:
+	2|10
+         ---- 0 
+	2|5
+	 ---- 1 
+	2|2
+	 ---- 0		^
+	  1		|
+	-----------------
+	1010
+
+
+How to convert binary number to decimal number 
+----------------------------------------------
+
+	1010 - binary number 
+	10   - decimal number 
+
+	1010 <---
+
+	0*1  +  1*2  +  0*4  +  1*8
+
+	0 + 2 + 0 + 8 = 10
+
+Bitwise operators 
+------------------
+
+1) Bitwise AND operator (&)
+----------------------------
+Bitwise AND operator deals with binary numbers.
+
+Truth table 
+----------
+T	T	= T
+T	F	= F 
+F	T	= F 
+F	F	= F 
+
+ex:
+----
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int a=10,b=15;
+		int c = a & b;
+		System.out.println(c); //10
+	}
+}
+/*
+	10 - 1010
+	15 - 1111
+	----------
+	&  - 1010  <---
+	
+	0*1  + 1*2 + 0*4 + 1*8
+	0+2+0+8 = 10
+*/
+
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int a=10,b=5;
+		int c = a & b;
+		System.out.println(c); // 0
+	}
+}
+/*
+	10 - 1010
+	5  - 0101
+	----------
+	&  - 0000
+*/
+
+2) Bitwise OR operator (|)
+--------------------------
+Bitwise OR operator deals with binary numbers.
+
+Truth table 
+-----------
+T	T	= T
+T	F	= T
+F	T	= T
+F	F	= F 
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int a=10,b=15;
+		int c = a | b;
+		System.out.println(c); // 15
+	}
+}
+/*
+	10 - 1010
+	15 - 1111
+	----------
+	|  - 1111 <---
+	
+	1*1 + 1*2 + 1*4  + 1*8
+	
+	1 + 2 + 4 + 8 
+*/
+
+ex:
+--
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int a=1,b=2;
+		int c = a | b;
+		System.out.println(c); // 3
+	}
+}
+/*
+	1 - 0001
+	2 - 0010
+	---------
+	| - 0011 <---
+	
+	1*1 + 1*2 + 0*4 + 0*8 
+	
+	1 + 2 + 0 + 0 = 3
+*/
+
+Bitwise XOR operator (^)
+--------------------------
+Bitwise XOR operator deals with binary numbers.
+
+Truth table 
+-----------
+T	T	= F
+T	F	= T
+F	T	= T 
+F	F	= F 
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int a=10,b=15;
+		int c = a ^ b;
+		System.out.println(c); // 5
+	}
+}
+/*
+	10 - 1010
+	15 - 1111
+	----------
+	^  - 0101 <-----
+	
+	1*1 + 0*2 + 1*4  + 0*8 
+	
+	1 + 0 + 4 + 0 
+*/
+
+Bitwise NOT operator (~)
+------------------------
+syntax:
+-------
+	-(n+1)
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int i = ~10;
+		
+		System.out.println(i); // -11
+	}
+}
+
+ex:
+---
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int i = ~21;
+		
+		System.out.println(i); // -22
+	}
+}
+
+
+ex:
+--
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		int i = ~(-9);
+		
+		System.out.println(i); // 8
+	}
+}
+
+
+Q) Write a java program to check given number is even or odd ?
+
+import java.util.Scanner;
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		Scanner sc = new Scanner(System.in);
+		
+		System.out.println("Enter the number :");
+		int n = sc.nextInt();
+		
+		//logic 
+		String str = ((n&1)==0)?"It is even number":"It is odd number";
+		
+		System.out.println(str);
+		
+	}
+}
+
+
+
+Arithmetic operators
+-------------------------
+We have following list of arithmetic operators.
+
+ex:
+	Operator 	Description
+	---------	-----------
+	%		modules 
+	/		division 
+	* 		multiplication 
+	+		addition 
+	-		subtraction 
+
+ex:
+---
+
+
+class Test  
+{
+	public static void main(String[] args) 
+	{
+		
+		int i = 5+10/3+6/10+10%3+10%20+6*2+10-20;
+		System.out.println(i); 
+	}
+}
+/*
+		5 + 10/3 + 6/10 + 10%3 + 10%20 + 6*2 + 10 - 20
+		
+		5 + 3 + 0 + 1 + 10 + 12 +  10 - 20
+		
+		41 - 20	
+		
+		21
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

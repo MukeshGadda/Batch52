@@ -1,0 +1,141 @@
+System.out.println()
+====================
+It is a output statement in java.
+
+Whenever we want to display any user defined statement, data or expression then we need to use output stmt in java.
+
+syntax:
+------
+	static variable 
+	   	|     
+	System.out.println();
+	|              |
+   predefined	    predefined method 
+   final class
+
+Diagram: class14.1
+
+ex:1
+-----
+class Test 
+{
+	public static void main(String[] args)
+	{
+		System.out.print("IHUB");
+		System.out.print("TALENT");
+	}
+}
+o/p:
+	IHUBTALENT 
+
+ex:2
+-----
+class Test 
+{
+	public static void main(String[] args)
+	{
+		System.out.println("IHUB");
+		System.out.println("TALENT");
+	}
+}
+o/p:
+	IHUB
+	TALENT
+
+ex:3
+-----
+class Test 
+{
+	public static void main(String[] args)
+	{
+		double d = 10.7428716d;
+
+		System.out.printf("%.2f",d); 
+	}
+}
+
+Various ways to display the outputs in java
+============================================
+1) custom message
+   System.out.println("Hello World");	
+
+2) int a = 10;
+   System.out.println(a);
+   System.out.println("The value is ="+a);
+
+3) int a=10,b=20;
+   System.out.println(a+" and "+b); // 10 and 20 
+   System.out.println(a+","+b); // 10,20	
+	
+4) int i=1,j=2,k=3;
+   System.out.println(i+" "+j+" "+k); // 1 2 3 
+
+
+Q) What is the difference between System.out.println() and System.err.println() ?
+
+System.out.println()
+--------------------
+It is used to print standard outputs to console.
+
+System.err.println()
+---------------------
+It is used to print standard errors to console as well as it redirects to physical file.
+
+ex:1
+----
+class Test 
+{
+	public static void main(String[] args)
+	{
+		System.out.println("Standard output");
+		System.err.println("Error output");
+	}
+}
+
+ex:2
+----
+class Test 
+{
+	public static void main(String[] args)
+	{
+		System.err.println("Welcome to Java Class");
+	}
+}
+javac   Test.java
+java    Test  2>abc.txt
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

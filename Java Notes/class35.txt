@@ -1,0 +1,523 @@
+Q) What is tightly encapsulated class?
+
+A class is said to be tightly encapsulated if all the variables of that declared as private.
+
+Here we don't need to check these variables having setter and getter methods.
+
+ex:1
+----
+	class A 
+	{
+		int i;
+	}
+	// It is not a tightly encapsulated class 
+
+
+ex:2
+----
+	class A 
+	{
+		private int i;
+	}
+	// It is a tightly encapsulated class 
+
+ex:3
+-----
+	class A 
+	{
+		private int i;
+		int j;
+	}
+	// It is not a tightly encapsulated class 
+
+ex:4
+----
+	class A 
+	{
+		int i=10;
+	}
+	class B extends A 
+	{
+		private int j=20;
+	}
+	//It is not a tightly encapsulated class 
+
+
+
+Is-A relationship
+=================
+Is-A relationship is also known as inheritance.
+
+By using extends keyword we can implements Is-A relationship.
+
+The main objective of Is-A relationship is to provide reusability.
+
+ex:
+---
+class Parent 
+{
+	public void methodOne()
+	{
+		System.out.println("Parent-MethodOne");
+	}
+}
+class Child extends Parent 
+{
+	public void methodTwo()
+	{
+		System.out.println("Child-MethodTwo");
+	}
+}
+class Test
+{
+	public static void main(String[] args)
+	{
+		Parent p = new Parent();
+		p.methodOne();
+		
+		Child c = new Child();
+		c.methodOne();
+		c.methodTwo();
+		
+		Parent p1 = new Child();
+		p1.methodOne();
+		
+		//Child c1 = new Parent(); // invalid
+		
+	}
+}
+
+conclusion: 
+----------
+Whatever our parent having property by default it goes to child. But whatever our child having property it never goes back to parent.
+
+A parent reference can hold child object but a child reference can't hold parent object.
+
+
+
+Inheritance 
+===========
+It is a mechanism in which one class inherits/acquires the properties of another class.
+
+It is used to derived a class in the presence of existing class.
+
+The main objective of inheritance is to achieve reusability and maintain the Is-A relationship between the classes.
+
+Diagram: class35.1
+
+We have five types of inheritance.
+
+1) Single Level Inheritance 
+
+2) Multi-Level Inheritance 
+
+3) Multiple Inheritance 
+
+4) Hierarchical Inheritance 
+
+5) Hybrid Inheritance 
+
+
+1) Single Level Inheritance
+----------------------------
+If we derived a class in the presence of one base class is called single level inheritance.
+
+Diagram:
+		A (Parent/Super/Base class)
+		|
+		|
+		B (Child/Sub/Derived class)
+
+ex:
+---
+class A 
+{
+	int i=10;
+}
+class B extends A 
+{
+	int j=20;
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		A a = new A();
+		System.out.println(a.i);
+		
+		B b = new B();
+		System.out.println(b.i+" "+b.j);
+	}
+}		
+
+ex:
+---
+class A 
+{
+	public void methodOne()
+	{
+		System.out.println("MethodOne");
+	}
+}
+class B extends A 
+{
+	public void methodTwo()
+	{
+		System.out.println("MethodTwo");
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		A a = new A();
+		a.methodOne();
+		
+		B b = new B();
+		b.methodOne();
+		b.methodTwo();
+	}
+}
+
+
+2) Multi-Level Inheritance
+---------------------------
+If we derived a class in the presence of one base class and that class is derived from another base class is called multi-level inheritance.
+
+Diagram:
+		A
+		|
+		|
+		B
+		|
+		|
+		C 
+
+ex:
+---
+class A 
+{
+	public void methodOne()
+	{
+		System.out.println("MethodOne");
+	}
+}
+class B extends A 
+{
+	public void methodTwo()
+	{
+		System.out.println("MethodTwo");
+	}
+}
+class C extends B 
+{
+	public void methodThree()
+	{
+		System.out.println("methodThree");
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		A a = new A();
+		a.methodOne();
+		
+		B b = new B();
+		b.methodOne();
+		b.methodTwo();
+		
+		C c = new C();
+		c.methodOne();
+		c.methodTwo();
+		c.methodThree();
+	}
+}
+
+3) Multiple Inheritance 
+-----------------------
+A class can't extends more then one class simultensously because java does not support multiple inheritance. 
+
+ex:
+	class A 
+	{
+	}
+	class B 
+	{
+	}
+	class C extends A,B  --> invalid 
+	{
+	}
+
+But interface can extends more then one interface so we achieve multiple inheritance concept through interfaces.
+ex:
+	interface A 
+	{	
+	}
+	interface B 
+	{
+	}
+	interface C extends A,B --> valid 
+	{
+	}
+	
+If our class does not extends any other class then our class is a direct child class of Object class.
+
+ex:			Diag:
+	class A 		Object
+	{			|
+	}			|
+				A 
+
+If our class extends any other class then our class is a indirect child class of Object class.
+ex:			Diag:
+	class A 		Object
+	{			|
+				|
+	}			A
+	class B 		|
+	{			|
+	}			B 
+
+Java does not support cyclic inheritance.
+ex:
+	class A extends B 
+	{
+	}
+	class B extends A 
+	{
+	}
+
+
+Q) Why java does not support multiple inheritance?
+
+There may chance of raising ambiguity problem that's why java does not support multiple inheritance.
+ 
+ex:
+
+	P1.m1()				P2.m1() 
+	 |--------------------------------|
+			|
+			C.m1()
+	
+4) Hierarchical Inheritance
+----------------------------
+If we derived multiple classes in the presence of one base class is called hierarchical inheritance.
+
+Diagram:
+			A
+			|
+	|-------------------------------| 
+	B				C
+
+ex:
+---
+class A 
+{
+	public void methodOne()
+	{
+		System.out.println("MethodOne");
+	}
+}
+class B extends A 
+{
+	public void methodTwo()
+	{
+		System.out.println("MethodTwo");
+	}
+}
+class C extends A
+{
+	public void methodThree()
+	{
+		System.out.println("methodThree");
+	}
+}
+class Test 
+{
+	public static void main(String[] args)
+	{
+		A a = new A();
+		a.methodOne();
+		
+		B b = new B();
+		b.methodOne();
+		b.methodTwo();
+		
+		C c = new C();
+		c.methodOne();
+		c.methodThree();
+	}
+}
+
+5) Hybrid Inheritance 
+---------------------
+Hybrid inheritance is a combination of more then two inheritance.
+
+Java does not support hybrid inheritance.
+
+Diagram:
+			A
+			|
+	|-------------------------------| 
+	B				C
+	|-------------------------------|
+			|
+			D 
+		
+Has-A relationship 
+==================
+Has-A relationship is also known as composition and aggregation.
+
+There is no specific keyword to implements Has-A relationship but mostly we will use new operator.
+
+The main objective of Has-A relationship is to provide reusability.
+
+Has-A reltionship will increase the dependency between two components.
+ex:
+---
+	class Trainer 
+	{
+		- // trainer specific logic 
+	}
+	class Course
+	{
+		Trainer t = new Trainer();
+		-
+	}
+
+program
+-------
+class Ihub 
+{
+	public String courseName()
+	{
+		return "Java With AI";
+	}
+	public double courseFee()
+	{
+		return 30000d;
+	}
+	public String trainerName()
+	{
+		return "Niyaz Sir";
+	}
+}
+class Usha 
+{
+	public void getCourseDetails()
+	{
+		Ihub i = new Ihub();
+		System.out.println("Course Name : "+i.courseName());
+		System.out.println("Course Fee : "+i.courseFee());
+		System.out.println("Trainer Name : "+i.trainerName());
+	}
+}
+class Student 
+{
+	public static void main(String[] args)
+	{
+		Usha u = new Usha();
+		u.getCourseDetails();
+	}
+}
+
+composition
+===========
+Without existing container object there is a no chance of having contained object then the relationship between container and contained object is called composition which is strongly association.
+
+Diagram: class35.2
+
+
+Aggregation 
+===========
+Without existing container object there is a chance of having contained object then the relationship between container and contained object is called aggregation which is loosely association.
+
+Diagram: class35.3
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
